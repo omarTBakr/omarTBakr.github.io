@@ -65,6 +65,16 @@ LeetCode 509 solved, Codeforces 82.)
 Drop the screenshot into `img/`, then in `js/main.js` change that
 project's `image:` path from the `.svg` to your new file.
 
+### The NotebookLLM-minus card logo
+
+The card shows the project's animated logo, one SVG per site theme
+(`img/notebookllm-dark.svg` / `-light.svg`) because an SVG inside `<img>` can't
+see the ◐ toggle. They are baked from `demo/logo-mark-animated.svg` in the
+NotebookLLM-minus repo: keep the dark rules for the dark file, drop the
+`@media (prefers-color-scheme: dark)` block for the light one. `js/main.js` sets
+each `<img>`'s `src` only when the card scrolls into view, so the intro plays
+when it is seen.
+
 ### Update your about text / skills
 
 Edit the matching section in `index.html` — search for `id="about"` or

@@ -11,26 +11,33 @@
 const projects = [
   {
     title: "NotebookLLM-minus",
-    // An optional "status" shows as a pill next to the title. Delete the line
-    // when the project is finished.
-    status: "In progress",
+    // An optional `status: "In progress"` here shows as a pill next to the title.
     description:
-      "A NotebookLM-style document Q&A service: upload sources and get answers " +
-      "grounded in them — streamed token by token and cited back to the page " +
-      "they came from, highlighted in the document itself. Eleven model " +
-      "providers and two interchangeable databases sit behind one abstraction, " +
-      "and 455 tests gate a pipeline that deploys it to a live server.",
+      "An open-source, local-first alternative to NotebookLM. Add a PDF, an " +
+      "article, a YouTube video or an Arabic page by link, then ask: answers " +
+      "stream with citations that open the exact page, highlighted passage or " +
+      "video moment, and the mind maps, flashcards and quizzes it builds trace " +
+      "back to their source. Runs offline on Ollama or on seven model backends " +
+      "over two interchangeable databases, in a three-tier codebase whose " +
+      "layering a test enforces, with 1,400+ tests gating its deployment.",
     tags: [
       "RAG",
       "FastAPI",
       "PostgreSQL · pgvector",
       "Vector Search",
       "SSE Streaming",
+      "Celery · RabbitMQ",
+      "Arabic OCR",
+      "Ollama · OpenRouter",
       "CI/CD · Docker",
       "Prometheus · Grafana",
     ],
-    image: "img/notebookllm.svg",
+    // An animated logo, one file per site theme (an SVG in an <img> cannot see
+    // the theme toggle). It plays when the card scrolls into view.
+    image: { dark: "img/notebookllm-dark.svg", light: "img/notebookllm-light.svg" },
     github: "https://github.com/omarTBakr/notebookllm-minus",
+    // An optional extra link, shown after "View on GitHub".
+    demo: "https://github.com/omarTBakr/notebookllm-minus#demo",
   },
   {
     title: "Volleyball Group Activity Recognition",
@@ -115,13 +122,25 @@ for (const project of projects) {
 
   // Photos (.jpg/.png) fill the band and colorize on hover;
   // .svg line-art stays contained and flips with the theme.
-  const isPhoto = !project.image.endsWith(".svg");
+  // An image given as { dark, light } is a coloured, animated logo: one <img>
+  // per theme, and CSS shows the one that matches. Their src is set only when
+  // the card scrolls into view, so the intro plays when it can be seen.
+  const themed = typeof project.image === "object";
+  const isPhoto = !themed && !project.image.endsWith(".svg");
+
+  const imageHtml = themed
+    ? ["dark", "light"]
+        .map(
+          (theme) =>
+            `<img data-src="${project.image[theme]}" alt="${theme === "dark" ? project.title : ""}"
+                  class="brand theme-${theme}" ${theme === "dark" ? "" : 'aria-hidden="true"'}>`
+        )
+        .join("")
+    : `<img src="${project.image}" alt="${project.title}" loading="lazy"
+           class="${isPhoto ? "photo" : ""}">`;
 
   card.innerHTML = `
-    <div class="project-image">
-      <img src="${project.image}" alt="${project.title}" loading="lazy"
-           class="${isPhoto ? "photo" : ""}">
-    </div>
+    <div class="project-image">${imageHtml}</div>
     <div class="project-body">
       <div class="project-heading">
         <h3>${project.title}</h3>
@@ -133,6 +152,7 @@ for (const project of projects) {
       </ul>
       <div class="project-links">
         <a href="${project.github}" target="_blank" rel="noopener">View on GitHub</a>
+        ${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener">Watch the demo</a>` : ""}
       </div>
     </div>
   `;
@@ -197,6 +217,10 @@ const observer = new IntersectionObserver(
     for (const entry of entries) {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
+        // Animated logos load now, so their intro starts when they are seen.
+        entry.target.querySelectorAll("img[data-src]").forEach((img) => {
+          img.src = img.dataset.src;
+        });
         observer.unobserve(entry.target); // animate only once
       }
     }

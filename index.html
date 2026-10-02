@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Omar Ayman Bakr — AI / LLM Engineer</title>
-  <meta name="description" content="Portfolio of Omar Ayman Bakr, AI / LLM Engineer. Retrieval-augmented generation, vector search, deep learning, computer vision, and algorithms built from scratch.">
+  <meta name="description" content="Portfolio of Omar Ayman Bakr, AI / LLM Engineer. Retrieval-augmented generation and an open-source NotebookLM alternative, vector search, deep learning, computer vision, and algorithms built from scratch.">
   <!-- Fonts: Space Grotesk for headings, Inter for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <!-- The ?v= number busts browser caches — bump it whenever the CSS changes -->
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -92,8 +92,8 @@
   <!-- The list is duplicated so the loop is seamless. Edit both copies together. -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>PyTorch · Computer Vision · Deep Learning · RAG · LangChain · FastAPI · MongoDB · Python · C/C++ · SQL · scikit-learn · TensorFlow · OpenCV · PostgreSQL · Docker · Linear Algebra · Probability · &nbsp;</span>
-      <span>PyTorch · Computer Vision · Deep Learning · RAG · LangChain · FastAPI · MongoDB · Python · C/C++ · SQL · scikit-learn · TensorFlow · OpenCV · PostgreSQL · Docker · Linear Algebra · Probability · &nbsp;</span>
+      <span>PyTorch · Computer Vision · Deep Learning · RAG · LangChain · FastAPI · MongoDB · Python · C/C++ · SQL · scikit-learn · TensorFlow · OpenCV · PostgreSQL · pgvector · Ollama · OpenRouter · Celery · RabbitMQ · Docker · Linear Algebra · Probability · &nbsp;</span>
+      <span>PyTorch · Computer Vision · Deep Learning · RAG · LangChain · FastAPI · MongoDB · Python · C/C++ · SQL · scikit-learn · TensorFlow · OpenCV · PostgreSQL · pgvector · Ollama · OpenRouter · Celery · RabbitMQ · Docker · Linear Algebra · Probability · &nbsp;</span>
     </div>
   </div>
 
@@ -120,12 +120,14 @@
         I also enjoy competitive programming on LeetCode and Codeforces.
       </p>
       <p>
-        Right now I'm building <strong>NotebookLLM-minus</strong>, a retrieval-augmented
-        document Q&amp;A service that answers from your documents rather than from memory —
-        eleven model providers and two interchangeable databases behind one abstraction,
-        answers streamed with citations back to the page they came from, and a test suite
-        that gates its own deployment. It's where I'm learning how ML systems are actually
-        served, not just trained.
+        Right now I'm building <strong>NotebookLLM-minus</strong>, an open-source,
+        local-first alternative to NotebookLM. You add a PDF, an article, a YouTube
+        video or an Arabic page by link and ask questions; answers stream with citations
+        that open the exact page, passage or video moment, and the mind maps, flashcards
+        and quizzes it generates point back to their source. It runs offline on Ollama or
+        on hosted models, over two interchangeable databases, in a three-tier codebase
+        with a test suite that gates its own deployment. It's where I'm learning how ML
+        systems are actually served, not just trained.
       </p>
       <p>
         My core interests: <strong>deep learning</strong>, <strong>computer vision</strong>,
@@ -170,6 +172,7 @@
         <div class="skill" style="--level: 85%"><span class="skill-name">RAG &amp; Vector Search</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
         <div class="skill" style="--level: 85%"><span class="skill-name">FastAPI &amp; Async APIs</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
         <div class="skill" style="--level: 80%"><span class="skill-name">Embeddings &amp; LLM APIs</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+        <div class="skill" style="--level: 70%"><span class="skill-name">Celery &amp; Task Queues</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
         <div class="skill" style="--level: 70%"><span class="skill-name">CI/CD &amp; Observability</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
       </div>
 
@@ -204,7 +207,7 @@
   </footer>
 
   <!-- The ?v= number busts browser caches — bump it whenever the JS changes -->
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=5"></script>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e624d815a41042dcb88d1e28fc902991"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
