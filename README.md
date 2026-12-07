@@ -4,92 +4,143 @@ My portfolio website, hosted **free** on GitHub Pages.
 
 ## How this site works
 
-There is no backend and no framework — just three files doing all the work:
+There is no backend and no framework: plain HTML, CSS and JavaScript.
 
-| File | What it does | How often you'll edit it |
+| File | What it holds | How often you'll edit it |
 |---|---|---|
-| `index.html` | The content: your name, about text, skills, links | Sometimes |
-| `css/style.css` | The look: colors, spacing, layout | Rarely |
-| `js/main.js` | The **projects list** + mobile menu | **Most often** |
+| `index.html` | The page: hero, stats, featured project, "More projects", Experience, Skills, About, footer | Often |
+| `js/main.js` | The **project cards** array, the typewriter phrases, and the page's behavior | Sometimes |
+| `css/style.css` | The look: theme colors, fonts, layout | Rarely |
+| `Omar_Bakr_Resume.pdf` | The resume the buttons download | After every resume change |
 
-GitHub Pages serves these files directly. Every time you push to `main`,
-the live site updates automatically within ~1 minute. That's the whole
-deployment process.
+GitHub Pages serves these files directly. Every push to `main` updates the
+live site within about a minute.
+
+### Page order
+
+1. **Hero:** name, the fixed "AI / LLM Engineer" line, tagline, a decorative
+   typewriter line, portrait, the "Currently …" status, Resume button.
+2. **Stats:** four numbers that count up (tests, releases, accuracy, LeetCode).
+3. **Tech ribbon:** the scrolling list of tools.
+4. **Projects:** the **featured** NotebookLLM-minus block (screenshot, proof
+   numbers, live GitHub stars), then the generated **cards**, then the
+   **More projects** list.
+5. **Experience:** the D-HUB internship.
+6. **Skills:** four plain lists, each with "Used in: …".
+7. **About:** three paragraphs, education and languages.
+8. **Footer:** the "Open to roles" line and contact links.
 
 ## Everyday tasks
 
-### Preview changes on your computer (before publishing)
+### Preview changes on your computer
 
 ```bash
-cd ~/Code/PersonalWebsite
+cd ~/Projects/omarTBakr.github.io
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser. Press `Ctrl+C` to stop.
-(You can also just double-click `index.html`, but the local server is closer
-to how the real site behaves.)
+Open http://localhost:8000. Press `Ctrl+C` to stop.
 
-### Add a new project
-
-1. Open `js/main.js`
-2. Copy one `{ ... }` block in the `projects` array
-3. Paste it at the **top** of the array and edit the title, description,
-   tags, and GitHub link
-4. Preview locally, then publish (below)
-
-### Publish your changes
+### Publish
 
 ```bash
-cd ~/Code/PersonalWebsite
 git add .
-git commit -m "Add new project: XYZ"
+git commit -m "Describe the change"
 git push
 ```
 
-Wait ~1 minute, then refresh https://omartbakr.github.io
+Wait about a minute, then refresh https://omartbakr.github.io.
 
-### Change the theme
+### Update the resume
 
-The site is black & white with a dark/light toggle (the ◐ button). Both
-themes are defined as variable blocks at the top of `css/style.css`
-(`:root` = dark, `[data-theme="light"]` = light).
+Build it in `~/myResume` (`./build.sh`), then:
 
-### Update the LeetCode / Codeforces numbers
+```bash
+cp ~/myResume/cv.pdf Omar_Bakr_Resume.pdf
+```
 
-Open `index.html`, find the `id="stats"` section, and change the
-`data-count="..."` values. (Current numbers were fetched 2026-07-19:
-LeetCode 509 solved, Codeforces 82.)
+and bump the `?v=` number on the three `Omar_Bakr_Resume.pdf?v=…` links in
+`index.html` (nav, hero, footer) so browsers fetch the new file.
 
-### Replace a project illustration with a real screenshot
+### Add a project card
 
-Drop the screenshot into `img/`, then in `js/main.js` change that
-project's `image:` path from the `.svg` to your new file.
+Open `js/main.js` and copy one `{ … }` block in the `projects` array:
 
-### The NotebookLLM-minus card logo
+| Field | What to write |
+|---|---|
+| `title` | The project name; it becomes the card's link |
+| `impact` | One line with the result, shown in bold first |
+| `description` | 40–70 words, outcome first, past tense |
+| `tags` | At most 6; more collapse into "+N" |
+| `image` | A file in `img/` (WebP, about 720px wide), or `{ dark, light }` for a themed logo |
+| `imageAlt` | `""` when the image is decorative, otherwise a description |
+| `chart: true` | For a chart or screenshot: shown in color, never grayscaled |
+| `github`, `demo` | Links; `demo` is optional |
 
-The card shows the project's animated logo, one SVG per site theme
-(`img/notebookllm-dark.svg` / `-light.svg`) because an SVG inside `<img>` can't
-see the ◐ toggle. They are baked from `demo/logo-mark-animated.svg` in the
-NotebookLLM-minus repo: keep the dark rules for the dark file, drop the
-`@media (prefers-color-scheme: dark)` block for the light one. `js/main.js` sets
-each `<img>`'s `src` only when the card scrolls into view, so the intro plays
-when it is seen.
+A smaller project can go in the **More projects** list in `index.html` instead:
+one line, result first.
 
-### Update your about text / skills
+### Change the featured project
 
-Edit the matching section in `index.html` — search for `id="about"` or
-`id="skills"`. The text is plain HTML; change the words between the tags.
+Edit the `<article class="featured">` block in `index.html`: the screenshot
+(`img/notebookllm-demo.webp`), the four `.proof` numbers, the tags and links.
+The stars pill (`id="stars"`) is filled in by `showStars()` in `js/main.js`
+from the GitHub API, cached per visit; change the repo name there if the
+featured project changes. If the API is unreachable the pill stays hidden.
+
+### Update the stats
+
+In `index.html`, find `id="stats"`. Each number has `data-count`, and optionally
+`data-decimals` and `data-suffix` (`+`, `%`). Put the same final value as the
+element's text too, so it reads right before JavaScript runs.
+
+### Update Experience, Skills or About
+
+Search `index.html` for `id="experience"`, `id="skills"` or `id="about"` and
+edit the text. Keep Skills in step with the resume, and end each group with
+"Used in: …" naming the work that proves it.
+
+### Theme and fonts
+
+The site is black and white with a dark/light toggle (◐). Both themes are
+variable blocks near the top of `css/style.css` (`:root` = dark,
+`[data-theme="light"]` = light). A small script in `<head>` applies the saved
+theme before the page paints, so there is no flash.
+
+Fonts are self-hosted in `fonts/` (see [fonts/README.md](fonts/README.md)):
+Inter for text, Space Grotesk for headings, no requests to Google.
+
+### Icons and link previews
+
+- `favicon.ico`, `apple-touch-icon.png`, `img/icon-192.png`, `img/icon-512.png`
+  and `site.webmanifest`: the "OB." icon used by browsers and search engines.
+- `img/og.png` (1200×630): the image LinkedIn, Slack and X show when the link
+  is shared. The `og:` meta tags in `<head>` hold its title and description.
+- The `application/ld+json` block in `<head>` tells search engines who the
+  site is about.
+
+## Accessibility notes
+
+- Every interactive element has a visible keyboard focus outline.
+- Project cards are one real link (the title), stretched over the card by CSS,
+  so they work with a keyboard and screen readers.
+- The typewriter line is `aria-hidden`; the fixed lines above it carry the
+  meaning.
+- Animations respect the system "reduce motion" setting.
 
 ## If something breaks
 
 - **Site looks broken after a push** → open the browser console (F12 →
-  Console tab). A red error usually points to the exact file and line.
-- **Push rejected** → run `git pull` first, then push again.
-- **Want to undo your last change** → `git revert HEAD` then `git push`.
-- **Site not updating** → check the "Actions" tab of the GitHub repo; the
-  `pages-build-deployment` workflow shows deploy status.
+  Console). A red error usually names the file and line.
+- **Push rejected** → `git pull`, then push again.
+- **Undo the last change** → `git revert HEAD`, then `git push`.
+- **Site not updating** → check the repo's **Actions** tab; the
+  `pages-build-deployment` workflow shows the deploy status.
+- **An image that was removed is needed again** → it is still in git history:
+  `git log --diff-filter=D --name-only` lists deleted files, and
+  `git checkout <commit>^ -- img/<file>` brings one back.
 
 ## Learning
 
-See [LEARNING.md](LEARNING.md) for the roadmap of what to learn to fully
-own this site.
+See [LEARNING.md](LEARNING.md) for the roadmap of what to learn to fully own
+this site.

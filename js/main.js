@@ -94,6 +94,30 @@ for (const project of projects) {
 }
 
 /* ---------------------------------------------------------------------------
+   GITHUB STARS — the live count for the featured repo, so it never goes
+   stale. Cached for the session to stay far under the API's rate limit.
+--------------------------------------------------------------------------- */
+async function showStars(repo, el) {
+  if (!el) return;
+  const key = `stars:${repo}`;
+  let count = sessionStorage.getItem(key);
+  if (count === null) {
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repo}`);
+      if (!response.ok) return;
+      count = String((await response.json()).stargazers_count);
+      sessionStorage.setItem(key, count);
+    } catch {
+      return; // offline or rate-limited: leave the pill hidden
+    }
+  }
+  el.textContent = `★ ${count} on GitHub`;
+  el.setAttribute("aria-label", `${count} GitHub stars`);
+  el.hidden = false;
+}
+showStars("omarTBakr/notebookllm-minus", document.getElementById("stars"));
+
+/* ---------------------------------------------------------------------------
    TYPEWRITER — a decorative second line under the static "AI / LLM Engineer".
    It is aria-hidden in the HTML, so screen readers skip it.
 --------------------------------------------------------------------------- */
