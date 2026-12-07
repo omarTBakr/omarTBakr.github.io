@@ -20,13 +20,14 @@ live site within about a minute.
 
 1. **Hero:** name, the fixed "AI / LLM Engineer" line, tagline, a decorative
    typewriter line, portrait, the "Currently …" status, Resume button.
-2. **Stats:** four numbers that count up (tests, releases, accuracy, LeetCode).
+2. **Stats:** four numbers that count up from 80% of their value (tests, releases,
+   accuracy, Arabic OCR engines).
 3. **Tech ribbon:** the scrolling list of tools.
 4. **Projects:** the **featured** NotebookLLM-minus block (screenshot, proof
    numbers, live GitHub stars), then the generated **cards**, then the
    **More projects** list.
 5. **Experience:** the D-HUB internship.
-6. **Skills:** four plain lists, each with "Used in: …".
+6. **Skills:** four groups of chips, each with "Used in: …", then Foundations.
 7. **About:** three paragraphs, education and languages.
 8. **Footer:** the "Open to roles" line and contact links.
 
@@ -97,12 +98,12 @@ element's text too, so it reads right before JavaScript runs.
 ### Update Experience, Skills or About
 
 Search `index.html` for `id="experience"`, `id="skills"` or `id="about"` and
-edit the text. Keep Skills in step with the resume, and end each group with
+edit the text. Each skill is one `<li>` in its group's `<ul class="tags skill-tags">`. Keep Skills in step with the resume, and end each group with
 "Used in: …" naming the work that proves it.
 
 ### Theme and fonts
 
-The site is black and white with a dark/light toggle (◐). Both themes are
+The site is black and white with a dark/light toggle (a sun icon in dark mode, a moon in light mode). Both themes are
 variable blocks near the top of `css/style.css` (`:root` = dark,
 `[data-theme="light"]` = light). A small script in `<head>` applies the saved
 theme before the page paints, so there is no flash.
@@ -118,6 +119,9 @@ Inter for text, Space Grotesk for headings, no requests to Google.
   is shared. The `og:` meta tags in `<head>` hold its title and description.
 - The `application/ld+json` block in `<head>` tells search engines who the
   site is about.
+- `robots.txt` and `sitemap.xml` point crawlers at the page; bump `<lastmod>`
+  in the sitemap after a big change. `404.html` is what GitHub Pages shows for a
+  wrong address.
 
 ## Accessibility notes
 
@@ -125,7 +129,8 @@ Inter for text, Space Grotesk for headings, no requests to Google.
 - Project cards are one real link (the title), stretched over the card by CSS,
   so they work with a keyboard and screen readers.
 - The typewriter line is `aria-hidden`; the fixed lines above it carry the
-  meaning.
+  meaning. It types each phrase once and stops, and the tech ribbon pauses on
+  hover, so nothing moves forever.
 - Animations respect the system "reduce motion" setting.
 
 ## If something breaks

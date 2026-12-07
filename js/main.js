@@ -32,8 +32,7 @@ const projects = [
     description:
       "Benchmarked 11 models on 285K transactions, against F1 0.77 for logistic " +
       "regression, and implemented focal loss from its definition in PyTorch; the " +
-      "focal-loss variants reached only F1 0.75–0.77. The heatmap compares every " +
-      "model across F1, average precision and ROC-AUC.",
+      "focal-loss variants reached only F1 0.75–0.77.",
     tags: ["XGBoost", "PyTorch", "Focal Loss", "Imbalanced Data", "scikit-learn", "LightGBM"],
     image: "img/fraud-heatmap.webp",
     imageAlt: "",
@@ -111,26 +110,28 @@ async function showStars(repo, el) {
       return; // offline or rate-limited: leave the pill hidden
     }
   }
-  el.textContent = `★ ${count} on GitHub`;
-  el.setAttribute("aria-label", `${count} GitHub stars`);
+  el.textContent = `★ ${count} on GitHub`; // the visible text is the accessible name
   el.hidden = false;
 }
 showStars("omarTBakr/notebookllm-minus", document.getElementById("stars"));
 
 /* ---------------------------------------------------------------------------
    TYPEWRITER — a decorative second line under the static "AI / LLM Engineer".
-   It is aria-hidden in the HTML, so screen readers skip it.
+   It is aria-hidden in the HTML, so screen readers skip it. It types each
+   phrase once, then stops on the first one (moving content should not loop
+   forever, WCAG 2.2.2).
 --------------------------------------------------------------------------- */
 const roles = [
   "Agentic RAG systems",
   "LLM evaluation & guardrails",
-  "Machine learning & computer vision",
+  "Arabic & English voice and OCR",
 ];
 
 const typewriterEl = document.getElementById("typewriter");
 let roleIndex = 0;   // which role we're on
 let charIndex = 0;   // how many characters are shown
 let deleting = false;
+let shownCount = 0;  // phrases fully typed so far
 
 function type() {
   const currentRole = roles[roleIndex];
@@ -139,6 +140,10 @@ function type() {
 
   let delay = deleting ? 40 : 85;              // deleting is faster than typing
   if (!deleting && charIndex === currentRole.length) {
+    if (++shownCount > roles.length) {         // back on the first phrase: stop
+      typewriterEl.parentElement.classList.add("done");
+      return;
+    }
     delay = 1800;                              // pause when the phrase is complete
     deleting = true;
   } else if (deleting && charIndex === 0) {
@@ -180,8 +185,8 @@ const observer = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 /* ---------------------------------------------------------------------------
-   COUNT-UP STATS — numbers climb from 0 to data-count the first time the
-   stats come into view. data-decimals and data-suffix are optional. The HTML
+   COUNT-UP STATS — numbers climb from 80% of data-count to it the first time
+   the stats come into view, so a glance or a screenshot is never far off. data-decimals and data-suffix are optional. The HTML
    already holds the final value, so the page reads right without JS.
 --------------------------------------------------------------------------- */
 function format(el, value) {
@@ -195,13 +200,14 @@ function format(el, value) {
 
 function animateCounter(el) {
   const target = Number(el.dataset.count);
-  const durationMs = 1400;
+  const durationMs = 1000;
+  const from = target * 0.8;
   const start = performance.now();
 
   function tick(now) {
     const progress = Math.min((now - start) / durationMs, 1);
     const eased = 1 - Math.pow(1 - progress, 3); // ease-out
-    el.textContent = format(el, target * eased);
+    el.textContent = format(el, from + (target - from) * eased);
     if (progress < 1) requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

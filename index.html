@@ -10,7 +10,8 @@
   <meta name="description" content="Omar Ayman Bakr, AI / LLM Engineer in Cairo. Agentic RAG, LLM evaluation and guardrails; builder of NotebookLLM-minus, an open-source NotebookLM alternative. Open to remote and relocation.">
   <link rel="canonical" href="https://omartbakr.github.io/">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 
   <!-- Link previews (LinkedIn, Slack, X) -->
   <meta property="og:type" content="website">
@@ -20,6 +21,7 @@
   <meta property="og:image" content="https://omartbakr.github.io/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omar Ayman Bakr, AI / LLM Engineer">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Icons: favicon.ico at the root is what search engines and browsers look for -->
@@ -32,6 +34,8 @@
    "url":"https://omartbakr.github.io/","image":"https://omartbakr.github.io/img/og.png",
    "address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},
    "alumniOf":"Helwan University",
+   "worksFor":{"@type":"Organization","name":"Digital HUB (D-HUB)"},
+   "email":"mailto:bakro0298@gmail.com",
    "sameAs":["https://github.com/omarTBakr","https://www.linkedin.com/in/omarrbakr/","https://leetcode.com/u/omar_bakr/"]}
   </script>
 
@@ -39,7 +43,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The ?v= number busts browser caches — bump it whenever the CSS changes -->
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +70,10 @@
             </a>
           </li>
         </ul>
-        <button class="theme-toggle" aria-label="Light theme" aria-pressed="false">◐</button>
+        <button class="theme-toggle" aria-label="Light theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
         <ul class="nav-links" id="nav-links">
           <li><a href="#projects">Projects</a></li>
@@ -111,20 +118,20 @@
   <section class="container" id="stats" aria-label="Highlights">
     <div class="stats-grid reveal">
       <a class="stat" href="https://github.com/omarTBakr/notebookllm-minus" target="_blank" rel="noopener">
-        <span class="stat-number" data-count="1400" data-suffix="+">1400+</span>
+        <span class="stat-number" data-count="1400" data-suffix="+">1,400+</span>
         <span class="stat-label">Tests in NotebookLLM-minus</span>
       </a>
       <a class="stat" href="https://github.com/omarTBakr/notebookllm-minus/releases" target="_blank" rel="noopener">
         <span class="stat-number" data-count="10">10</span>
-        <span class="stat-label">Releases shipped</span>
+        <span class="stat-label">Open-source releases</span>
       </a>
       <a class="stat" href="https://github.com/omarTBakr/Volleyball-Group-Activity-Recognition" target="_blank" rel="noopener">
         <span class="stat-number" data-count="85.6" data-decimals="1" data-suffix="%">85.6%</span>
         <span class="stat-label">Accuracy vs CVPR's 81.9%</span>
       </a>
-      <a class="stat" href="https://leetcode.com/u/omar_bakr/" target="_blank" rel="noopener">
-        <span class="stat-number" data-count="509">509</span>
-        <span class="stat-label">LeetCode problems</span>
+      <a class="stat" href="https://github.com/omarTBakr/notebookllm-minus/blob/main/docs/features/04_ocr_and_arabic_correction.md" target="_blank" rel="noopener">
+        <span class="stat-number" data-count="10">10</span>
+        <span class="stat-label">Arabic OCR engines benchmarked</span>
       </a>
     </div>
   </section>
@@ -133,8 +140,8 @@
   <!-- The list is duplicated so the loop is seamless. Edit both copies together. -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Agentic RAG · LLM Evaluation · Guardrails · Python · FastAPI · Temporal · LangChain · Hugging Face · pgvector · Qdrant · Ragas · Langfuse · Ollama · Celery · RabbitMQ · PostgreSQL · Docker · AWS · PyTorch · Computer Vision · &nbsp;</span>
-      <span>Agentic RAG · LLM Evaluation · Guardrails · Python · FastAPI · Temporal · LangChain · Hugging Face · pgvector · Qdrant · Ragas · Langfuse · Ollama · Celery · RabbitMQ · PostgreSQL · Docker · AWS · PyTorch · Computer Vision · &nbsp;</span>
+      <span>Agentic RAG · LLM Evaluation · Guardrails · Python · FastAPI · Temporal · Hugging Face · pgvector · Qdrant · Ragas · Langfuse · Ollama · Celery · RabbitMQ · PostgreSQL · Docker · AWS · PyTorch · Computer Vision · &nbsp;</span>
+      <span>Agentic RAG · LLM Evaluation · Guardrails · Python · FastAPI · Temporal · Hugging Face · pgvector · Qdrant · Ragas · Langfuse · Ollama · Celery · RabbitMQ · PostgreSQL · Docker · AWS · PyTorch · Computer Vision · &nbsp;</span>
     </div>
   </div>
 
@@ -144,10 +151,10 @@
 
     <!-- Featured: the flagship gets a full-width block with proof numbers -->
     <article class="featured reveal">
-      <a class="featured-media" href="https://github.com/omarTBakr/notebookllm-minus/blob/main/demo/walkthrough.mp4" target="_blank" rel="noopener">
-        <img src="img/notebookllm-demo.webp" width="1200" height="750" loading="lazy" decoding="async"
-             alt="NotebookLLM-minus answering a question with numbered citations, the cited PDF page open with the passage highlighted">
-        <span class="play-label">▶ Watch the 6-minute walkthrough</span>
+      <a class="featured-media" href="https://github.com/omarTBakr/notebookllm-minus/blob/main/demo/walkthrough.mp4" target="_blank" rel="noopener"
+         aria-label="Watch the 6-minute NotebookLLM-minus walkthrough">
+        <img src="img/notebookllm-demo.webp" width="1098" height="736" loading="lazy" decoding="async" alt="">
+        <span class="play-label" aria-hidden="true">▶ Watch the 6-minute walkthrough</span>
       </a>
       <div class="featured-body">
         <div class="project-heading">
@@ -156,19 +163,20 @@
           <!-- Filled in by js/main.js from the GitHub API; stays hidden if that fails -->
           <a class="badge badge-outline" id="stars" href="https://github.com/omarTBakr/notebookllm-minus/stargazers" target="_blank" rel="noopener" hidden></a>
         </div>
-        <p class="impact">An open-source NotebookLM alternative, shipped over ten releases.</p>
+        <p class="impact">Cited answers over your PDFs, sheets and videos: an open-source NotebookLM alternative, shipped over ten releases.</p>
         <p class="desc">
-          Ask questions across your PDFs, spreadsheets, YouTube videos and web links, and get
-          streamed answers cited to the exact page, row or video moment. An agent plans the
-          question, reranks with a cross-encoder and searches the web only when your sources
-          fall short, while guardrails screen the answer as it streams. Talk to it in Arabic or
-          English, and turn your sources into cited slide decks, infographics and quizzes.
+          Every answer streams in with citations that open the exact page, row or video moment.
+          An agent plans the question, reranks with a cross-encoder and searches the web only
+          when your sources fall short. Guardrails screen the answer as it streams. Arabic scans
+          are read by the best of ten OCR engines I benchmarked (0.172 WER), you can talk to it
+          in Arabic or English, and Studio turns sources into cited slide decks, infographics
+          and quizzes.
         </p>
         <ul class="proof">
-          <li><strong>0.944</strong> faithfulness (Ragas)</li>
-          <li><strong>79 s</strong> for 274 pages (was 520 s)</li>
-          <li><strong>~70 → ~5</strong> model calls per deck</li>
-          <li><strong>1,400+</strong> tests gating CI/CD</li>
+          <li><strong>0.944</strong> Ragas faithfulness <span class="note">12 questions, Llama 3.1 8B judge</span></li>
+          <li><strong>79 s</strong> to ingest 274 PDF pages <span class="note">was 520 s</span></li>
+          <li><strong>~70 → ~5</strong> model calls per slide deck <span class="note">document digests</span></li>
+          <li><strong>1,400+</strong> tests <span class="note">gating every deploy</span></li>
         </ul>
         <ul class="tags">
           <li>Agentic RAG</li><li>FastAPI</li><li>pgvector · Qdrant</li><li>Ragas · Langfuse</li><li>Docker · AWS EC2</li><li>Hugging Face</li>
@@ -214,11 +222,12 @@
         </div>
         <p class="job-dates">Aug 2026 – Present</p>
       </div>
-      <p class="impact">Built a legal contract-review agent.</p>
+      <p class="impact">Built a legal contract-review agent and the harness that evaluates it.</p>
       <ul class="job-points">
-        <li>Reviews uploaded contracts for risks, each with a severity and a location, and checks every quoted risk against its source page.</li>
-        <li>A Python/FastAPI service on durable Temporal workflows over S3-compatible storage that pauses for human input when it needs a fact only the client knows; a finished review answers questions by typing or voice.</li>
-        <li>Evaluated on the CUAD benchmark (510 contracts, 13,823 annotated spans) in three layers, with a different model grading each layer so none grades its own output.</li>
+        <li>Flagged risks in uploaded contracts, each with a severity and a location, and verified every quoted risk against its source page.</li>
+        <li>Ran it as a Python/FastAPI service on durable Temporal workflows over S3-compatible storage. It pauses for human input when it needs a fact only the client knows.</li>
+        <li>Answered follow-up questions on a finished review, typed or spoken, from the relevant pages.</li>
+        <li>Built a three-layer evaluation harness on the CUAD benchmark (510 contracts, 13,823 annotated spans) to test prompt changes, with a different model grading each layer so none grades its own output.</li>
       </ul>
       <ul class="tags">
         <li>AI Agents</li><li>Temporal</li><li>FastAPI</li><li>S3</li><li>Human-in-the-loop</li><li>LLM Evaluation</li>
@@ -236,28 +245,31 @@
     <div class="skills-grid">
       <div class="skill-group reveal">
         <h3>LLM &amp; RAG</h3>
-        <p>LLMs, RAG / agentic RAG, AI agents, tool / function calling, structured output, guardrails, prompt engineering, evaluation (Ragas, LLM-as-judge), observability (Langfuse), embeddings, vector search (pgvector, Qdrant), cross-encoder reranking, LangChain, Hugging Face Hub, Ollama, OpenAI / Anthropic / Gemini APIs</p>
+        <ul class="tags skill-tags"><li>LLMs</li><li>RAG / agentic RAG</li><li>AI agents</li><li>tool / function calling</li><li>structured output</li><li>guardrails</li><li>prompt engineering</li><li>evaluation (Ragas, LLM-as-judge)</li><li>observability (Langfuse)</li><li>embeddings</li><li>vector search (pgvector, Qdrant)</li><li>cross-encoder reranking</li><li>LangChain</li><li>Hugging Face Hub</li><li>Ollama</li><li>OpenAI / Anthropic / Gemini APIs</li></ul>
         <p class="used-in">Used in: NotebookLLM-minus, Legal Review Agent</p>
       </div>
       <div class="skill-group reveal">
         <h3>Backend</h3>
-        <p>Python, SQL, FastAPI, Pydantic, async I/O, REST APIs, Server-Sent Events, SQLAlchemy 2.0, Alembic, Celery, RabbitMQ, Redis, Temporal, pytest</p>
+        <ul class="tags skill-tags"><li>Python</li><li>SQL</li><li>FastAPI</li><li>Pydantic</li><li>async I/O</li><li>REST APIs</li><li>Server-Sent Events</li><li>SQLAlchemy 2.0</li><li>Alembic</li><li>Celery</li><li>RabbitMQ</li><li>Redis</li><li>Temporal</li><li>pytest</li></ul>
         <p class="used-in">Used in: NotebookLLM-minus, Legal Review Agent</p>
       </div>
       <div class="skill-group reveal">
         <h3>Machine Learning &amp; Deep Learning</h3>
-        <p>PyTorch, scikit-learn, XGBoost, NumPy, Pandas, CNNs (ResNet), LSTMs, transfer learning / fine-tuning, computer vision, feature engineering, multi-GPU training, Hydra, TensorBoard</p>
+        <ul class="tags skill-tags"><li>PyTorch</li><li>scikit-learn</li><li>XGBoost</li><li>NumPy</li><li>Pandas</li><li>CNNs (ResNet)</li><li>LSTMs</li><li>transfer learning / fine-tuning</li><li>computer vision</li><li>feature engineering</li><li>multi-GPU training</li><li>Hydra</li><li>TensorBoard</li></ul>
         <p class="used-in">Used in: Volleyball, Fraud Detection, NYC Taxi</p>
       </div>
       <div class="skill-group reveal">
         <h3>Infrastructure</h3>
-        <p>Docker, Docker Compose, AWS (EC2, S3), GitHub Actions (CI/CD), PostgreSQL, MongoDB, Prometheus, Grafana, Locust, Linux, Git</p>
-        <p class="used-in">Used in: NotebookLLM-minus</p>
+        <ul class="tags skill-tags"><li>Docker</li><li>Docker Compose</li><li>AWS (EC2, S3)</li><li>GitHub Actions (CI/CD)</li><li>PostgreSQL</li><li>MongoDB</li><li>Prometheus</li><li>Grafana</li><li>Locust</li><li>Linux</li><li>Git</li></ul>
+        <p class="used-in">Used in: NotebookLLM-minus, Legal Review Agent</p>
       </div>
     </div>
-    <ul class="tags foundations reveal" aria-label="Foundations">
+    <div class="foundations reveal">
+      <h3>Foundations</h3>
+      <ul class="tags">
       <li>Linear Algebra</li><li>Probability</li><li>Statistics</li><li>Algorithms &amp; Data Structures</li><li>C++ (competitive programming)</li>
-    </ul>
+      </ul>
+    </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
@@ -265,19 +277,18 @@
     <h2 class="section-title">About</h2>
     <div class="about-text reveal">
       <p>
-        I'm an AI / LLM engineer in Cairo. I build agentic LLM systems end to end: retrieval and
-        reranking, guardrails, evaluation, and the backend and infrastructure that serve them.
+        I'm an AI / LLM engineer in Cairo. My foundation is deep learning: I reproduced and beat
+        a CVPR 2016 activity-recognition result in PyTorch.
       </p>
       <p>
-        Since August 2026 I've been an AI Engineering Intern at Digital HUB (D-HUB), where I built
-        a contract-review agent on durable Temporal workflows. On my own I build
-        <strong>NotebookLLM-minus</strong>, an open-source NotebookLM alternative that runs on
-        Ollama or seven hosted providers, is scored with Ragas, traced in Langfuse, and gated by
-        1,400+ tests.
+        I moved to LLMs to learn what it takes to run them in production, where the hard part
+        isn't the model: it's grounding answers in sources, measuring quality, keeping cost and
+        latency down, and failing safely. It's also where more and more products are being built.
+        NotebookLLM-minus and the contract-review agent at D-HUB are how I learn it, end to end.
       </p>
       <p>
-        My foundation is deep learning: I reproduced and beat a CVPR 2016 activity-recognition
-        result, and I've solved 500+ LeetCode problems. I'm open to remote roles and relocation.
+        Next, I want to join a team that ships LLM products to real users. Away from work I
+        solve algorithm problems: 500+ on LeetCode.
       </p>
       <dl class="facts">
         <div><dt>Education</dt><dd>B.Sc. Mechatronics Engineering, Helwan University, 2019–2024 · Very Good with Honors</dd></div>
@@ -290,7 +301,7 @@
 
   <!-- ============ FOOTER with contact links ============ -->
   <footer class="footer">
-    <p class="footer-cta">Open to AI / LLM engineering roles · remote or relocation · Cairo, Egypt</p>
+    <p class="footer-cta">Hiring an AI / LLM engineer? <a href="mailto:bakro0298@gmail.com">Email me</a>. Remote or relocation, from Cairo.</p>
     <ul class="footer-links">
       <li><a href="mailto:bakro0298@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/omarrbakr/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -299,11 +310,11 @@
       <li><a href="https://leetcode.com/u/omar_bakr/" target="_blank" rel="noopener">LeetCode</a></li>
       <li><a href="https://codeforces.com/profile/OMar_Bakr" target="_blank" rel="noopener">Codeforces</a></li>
     </ul>
-    <p>© Omar Ayman Bakr</p>
+    <p>© 2026 Omar Ayman Bakr</p>
   </footer>
 
   <!-- The ?v= number busts browser caches — bump it whenever the JS changes -->
-  <script src="js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e624d815a41042dcb88d1e28fc902991"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
