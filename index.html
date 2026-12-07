@@ -3,61 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Apply the saved theme before anything paints, so light-mode visitors
+       never see a dark flash. js/main.js handles the toggle itself. -->
+  <script>if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";</script>
   <title>Omar Ayman Bakr — AI / LLM Engineer</title>
-  <meta name="description" content="Portfolio of Omar Ayman Bakr, AI / LLM Engineer. Retrieval-augmented generation and an open-source NotebookLM alternative, vector search, deep learning, computer vision, and algorithms built from scratch.">
+  <meta name="description" content="Omar Ayman Bakr, AI / LLM Engineer in Cairo. Agentic RAG, LLM evaluation and guardrails; builder of NotebookLLM-minus, an open-source NotebookLM alternative. Open to remote and relocation.">
+  <link rel="canonical" href="https://omartbakr.github.io/">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Link previews (LinkedIn, Slack, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://omartbakr.github.io/">
+  <meta property="og:title" content="Omar Ayman Bakr — AI / LLM Engineer">
+  <meta property="og:description" content="Agentic RAG, LLM evaluation and guardrails. Builder of NotebookLLM-minus, an open-source NotebookLM alternative. Cairo · open to remote and relocation.">
+  <meta property="og:image" content="https://omartbakr.github.io/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Icons: favicon.ico at the root is what search engines and browsers look for -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Omar Ayman Bakr","jobTitle":"AI / LLM Engineer",
+   "url":"https://omartbakr.github.io/","image":"https://omartbakr.github.io/img/og.png",
+   "address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},
+   "alumniOf":"Helwan University",
+   "sameAs":["https://github.com/omarTBakr","https://www.linkedin.com/in/omarrbakr/","https://leetcode.com/u/omar_bakr/"]}
+  </script>
+
   <!-- Fonts: Space Grotesk for headings, Inter for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <!-- The ?v= number busts browser caches — bump it whenever the CSS changes -->
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <!-- ============ NAVIGATION BAR ============ -->
   <header class="navbar">
-    <nav class="container nav-inner">
-      <a href="#top" class="logo">OB.</a>
+    <nav class="container nav-inner" aria-label="Main">
+      <a href="#top" class="logo" aria-label="Omar Ayman Bakr, back to top">OB.</a>
       <div class="nav-right">
-        <!-- Social links live in the navbar -->
         <ul class="social-icons nav-social">
           <li>
             <a href="https://github.com/omarTBakr" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             </a>
           </li>
           <li>
             <a href="https://www.linkedin.com/in/omarrbakr/" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
           </li>
           <li>
             <a href="mailto:bakro0298@gmail.com" aria-label="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
             </a>
           </li>
         </ul>
-        <button class="theme-toggle" aria-label="Switch between dark and light theme">◐</button>
-        <button class="nav-toggle" aria-label="Open menu">☰</button>
-        <ul class="nav-links">
+        <button class="theme-toggle" aria-label="Light theme" aria-pressed="false">◐</button>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        <ul class="nav-links" id="nav-links">
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="Omar_Bakr_Resume.pdf?v=3" download="Omar_Bakr_Resume.pdf">Resume</a></li>
         </ul>
       </div>
     </nav>
   </header>
 
-  <!-- ============ HERO: centered — text, then photo, then social links ============ -->
+  <main id="main">
+
+  <!-- ============ HERO ============ -->
   <section class="hero container" id="top">
     <p class="hero-kicker">Hello, I'm</p>
     <h1>Omar Ayman Bakr</h1>
-    <!-- The rotating text is typed by js/main.js -->
-    <h2 class="hero-subtitle"><span id="typewriter"></span><span class="caret">|</span></h2>
+    <p class="hero-role">AI / LLM Engineer</p>
+    <p class="hero-tagline">I build agentic LLM systems that cite their sources and are tested before they ship.</p>
+    <!-- Decorative: screen readers get the static lines above. Typed by js/main.js -->
+    <p class="hero-subtitle" aria-hidden="true"><span id="typewriter"></span><span class="caret">|</span></p>
 
     <div class="portrait-frame">
-      <img src="img/portrait.jpg" alt="Portrait of Omar Ayman Bakr" class="portrait">
+      <img src="img/portrait.webp" width="520" height="649" fetchpriority="high" decoding="async"
+           alt="Portrait of Omar Ayman Bakr" class="portrait">
     </div>
+
+    <p class="hero-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      Currently AI Engineering Intern at Digital HUB (D-HUB) · Cairo, Egypt · Open to remote &amp; relocation
+    </p>
 
     <div class="hero-buttons">
       <a href="#projects" class="btn btn-primary">See my work</a>
@@ -65,25 +107,25 @@
     </div>
   </section>
 
-  <!-- ============ STATS (numbers count up when scrolled into view) ============ -->
-  <!-- To update a number later: change its data-count value. -->
-  <section class="container" id="stats">
+  <!-- ============ STATS (count up when scrolled into view) ============ -->
+  <!-- To update a number: change data-count (and data-decimals / data-suffix). -->
+  <section class="container" id="stats" aria-label="Highlights">
     <div class="stats-grid reveal">
-      <a class="stat" href="https://leetcode.com/u/omar_bakr/" target="_blank" rel="noopener">
-        <span class="stat-number" data-count="509">0</span>
-        <span class="stat-label">LeetCode problems solved</span>
+      <a class="stat" href="https://github.com/omarTBakr/notebookllm-minus" target="_blank" rel="noopener">
+        <span class="stat-number" data-count="1400" data-suffix="+">1400+</span>
+        <span class="stat-label">Tests in NotebookLLM-minus</span>
+      </a>
+      <a class="stat" href="https://github.com/omarTBakr/notebookllm-minus/releases" target="_blank" rel="noopener">
+        <span class="stat-number" data-count="10">10</span>
+        <span class="stat-label">Releases shipped</span>
+      </a>
+      <a class="stat" href="https://github.com/omarTBakr/Volleyball-Group-Activity-Recognition" target="_blank" rel="noopener">
+        <span class="stat-number" data-count="85.6" data-decimals="1" data-suffix="%">85.6%</span>
+        <span class="stat-label">Accuracy vs CVPR's 81.9%</span>
       </a>
       <a class="stat" href="https://leetcode.com/u/omar_bakr/" target="_blank" rel="noopener">
-        <span class="stat-number" data-count="278">0</span>
-        <span class="stat-label">Medium difficulty</span>
-      </a>
-      <a class="stat" href="https://leetcode.com/u/omar_bakr/" target="_blank" rel="noopener">
-        <span class="stat-number" data-count="24">0</span>
-        <span class="stat-label">Hard difficulty</span>
-      </a>
-      <a class="stat" href="https://codeforces.com/profile/OMar_Bakr" target="_blank" rel="noopener">
-        <span class="stat-number" data-count="82">0</span>
-        <span class="stat-label">Codeforces problems</span>
+        <span class="stat-number" data-count="509">509</span>
+        <span class="stat-label">LeetCode problems</span>
       </a>
     </div>
   </section>
@@ -92,124 +134,175 @@
   <!-- The list is duplicated so the loop is seamless. Edit both copies together. -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>PyTorch · Computer Vision · Deep Learning · RAG · AI Agents · LangChain · Hugging Face · FastAPI · Temporal · Python · C/C++ · SQL · scikit-learn · TensorFlow · OpenCV · PostgreSQL · pgvector · Qdrant · MongoDB · Ollama · Ragas · Langfuse · Whisper · Celery · RabbitMQ · Docker · AWS · Linear Algebra · Probability · &nbsp;</span>
-      <span>PyTorch · Computer Vision · Deep Learning · RAG · AI Agents · LangChain · Hugging Face · FastAPI · Temporal · Python · C/C++ · SQL · scikit-learn · TensorFlow · OpenCV · PostgreSQL · pgvector · Qdrant · MongoDB · Ollama · Ragas · Langfuse · Whisper · Celery · RabbitMQ · Docker · AWS · Linear Algebra · Probability · &nbsp;</span>
+      <span>Agentic RAG · LLM Evaluation · Guardrails · Python · FastAPI · Temporal · LangChain · Hugging Face · pgvector · Qdrant · Ragas · Langfuse · Ollama · Celery · RabbitMQ · PostgreSQL · Docker · AWS · PyTorch · Computer Vision · &nbsp;</span>
+      <span>Agentic RAG · LLM Evaluation · Guardrails · Python · FastAPI · Temporal · LangChain · Hugging Face · pgvector · Qdrant · Ragas · Langfuse · Ollama · Celery · RabbitMQ · PostgreSQL · Docker · AWS · PyTorch · Computer Vision · &nbsp;</span>
     </div>
   </div>
 
-  <!-- ============ PROJECTS (first, as the main event) ============ -->
-  <!-- Cards are generated by js/main.js — edit the "projects" array there. -->
+  <!-- ============ PROJECTS ============ -->
   <section class="section container" id="projects">
     <h2 class="section-title">Projects</h2>
+
+    <!-- Featured: the flagship gets a full-width block with proof numbers -->
+    <article class="featured reveal">
+      <a class="featured-media" href="https://github.com/omarTBakr/notebookllm-minus/blob/main/demo/walkthrough.mp4" target="_blank" rel="noopener">
+        <img src="img/notebookllm-demo.webp" width="1200" height="750" loading="lazy" decoding="async"
+             alt="NotebookLLM-minus answering a question with numbered citations, the cited PDF page open with the passage highlighted">
+        <span class="play-label">▶ Watch the 6-minute walkthrough</span>
+      </a>
+      <div class="featured-body">
+        <div class="project-heading">
+          <h3>NotebookLLM-minus</h3>
+          <span class="badge">Solo · open source · MIT</span>
+        </div>
+        <p class="impact">An open-source NotebookLM alternative, shipped over ten releases.</p>
+        <p class="desc">
+          Ask questions across your PDFs, spreadsheets, YouTube videos and web links, and get
+          streamed answers cited to the exact page, row or video moment. An agent plans the
+          question, reranks with a cross-encoder and searches the web only when your sources
+          fall short, while guardrails screen the answer as it streams. Talk to it in Arabic or
+          English, and turn your sources into cited slide decks, infographics and quizzes.
+        </p>
+        <ul class="proof">
+          <li><strong>0.944</strong> faithfulness (Ragas)</li>
+          <li><strong>79 s</strong> for 274 pages (was 520 s)</li>
+          <li><strong>~70 → ~5</strong> model calls per deck</li>
+          <li><strong>1,400+</strong> tests gating CI/CD</li>
+        </ul>
+        <ul class="tags">
+          <li>Agentic RAG</li><li>FastAPI</li><li>pgvector · Qdrant</li><li>Ragas · Langfuse</li><li>Docker · AWS EC2</li><li>Hugging Face</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/omarTBakr/notebookllm-minus" target="_blank" rel="noopener">View on GitHub</a>
+          <a href="https://github.com/omarTBakr/notebookllm-minus/blob/main/demo/walkthrough.mp4" target="_blank" rel="noopener">Watch the walkthrough</a>
+          <a href="https://github.com/omarTBakr/notebookllm-minus/releases" target="_blank" rel="noopener">Releases</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cards are generated by js/main.js — edit the "projects" array there. -->
     <div class="projects-grid" id="projects-grid"></div>
+
+    <!-- Older work, kept short -->
+    <div class="more reveal">
+      <h3>More projects</h3>
+      <ul>
+        <li>
+          <a href="https://github.com/omarTBakr/ML-Projects/tree/main/New%20York%20City%20Taxi%20Trip%20Duration" target="_blank" rel="noopener">NYC Taxi Trip Duration</a>
+          — Ridge Regression reached RMSE 0.397 and R² 71.6% on 224,734 held-out trips, from 55
+          features engineered across 1M+ trips with a local OSRM routing server in Docker.
+        </li>
+        <li>
+          <a href="https://github.com/omarTBakr/Tech-job-market-analysis-using-PostgreSQL" target="_blank" rel="noopener">Tech Job Market Analysis</a>
+          — 700,000+ postings across five countries analyzed in PostgreSQL (CTEs, window
+          functions, star schema): data roles carry the largest senior salary premium, and only
+          about 8% of postings are remote.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section container" id="experience">
+    <h2 class="section-title">Experience</h2>
+    <article class="job reveal">
+      <div class="job-head">
+        <div>
+          <h3>AI Engineering Intern · Digital HUB (D-HUB)</h3>
+          <p class="job-meta">Cairo, Egypt (on-site)</p>
+        </div>
+        <p class="job-dates">Aug 2026 – Present</p>
+      </div>
+      <p class="impact">Built a legal contract-review agent.</p>
+      <ul class="job-points">
+        <li>Reviews uploaded contracts for risks, each with a severity and a location, and checks every quoted risk against its source page.</li>
+        <li>A Python/FastAPI service on durable Temporal workflows over S3-compatible storage that pauses for human input when it needs a fact only the client knows; a finished review answers questions by typing or voice.</li>
+        <li>Evaluated on the CUAD benchmark (510 contracts, 13,823 annotated spans) in three layers, with a different model grading each layer so none grades its own output.</li>
+      </ul>
+      <ul class="tags">
+        <li>AI Agents</li><li>Temporal</li><li>FastAPI</li><li>S3</li><li>Human-in-the-loop</li><li>LLM Evaluation</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/omarTBakr/legal-review-agent" target="_blank" rel="noopener">View on GitHub</a>
+        <a href="https://github.com/omarTBakr/legal-review-agent#demo" target="_blank" rel="noopener">Watch the demo</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ SKILLS: plain lists, each tied to the work that uses it ============ -->
+  <section class="section container" id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>LLM &amp; RAG</h3>
+        <p>LLMs, RAG / agentic RAG, AI agents, tool / function calling, structured output, guardrails, prompt engineering, evaluation (Ragas, LLM-as-judge), observability (Langfuse), embeddings, vector search (pgvector, Qdrant), cross-encoder reranking, LangChain, Hugging Face Hub, Ollama, OpenAI / Anthropic / Gemini APIs</p>
+        <p class="used-in">Used in: NotebookLLM-minus, Legal Review Agent</p>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Backend</h3>
+        <p>Python, SQL, FastAPI, Pydantic, async I/O, REST APIs, Server-Sent Events, SQLAlchemy 2.0, Alembic, Celery, RabbitMQ, Redis, Temporal, pytest</p>
+        <p class="used-in">Used in: NotebookLLM-minus, Legal Review Agent</p>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Machine Learning &amp; Deep Learning</h3>
+        <p>PyTorch, scikit-learn, XGBoost, NumPy, Pandas, CNNs (ResNet), LSTMs, transfer learning / fine-tuning, computer vision, feature engineering, multi-GPU training, Hydra, TensorBoard</p>
+        <p class="used-in">Used in: Volleyball, Fraud Detection, NYC Taxi</p>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Infrastructure</h3>
+        <p>Docker, Docker Compose, AWS (EC2, S3), GitHub Actions (CI/CD), PostgreSQL, MongoDB, Prometheus, Grafana, Locust, Linux, Git</p>
+        <p class="used-in">Used in: NotebookLLM-minus</p>
+      </div>
+    </div>
+    <ul class="tags foundations reveal" aria-label="Foundations">
+      <li>Linear Algebra</li><li>Probability</li><li>Statistics</li><li>Algorithms &amp; Data Structures</li><li>C++ (competitive programming)</li>
+    </ul>
   </section>
 
   <!-- ============ ABOUT ============ -->
   <section class="section container" id="about">
-    <h2 class="section-title">About Me</h2>
+    <h2 class="section-title">About</h2>
     <div class="about-text reveal">
       <p>
-        I'm an AI / LLM engineer who believes the best way to understand an
-        algorithm is to build it yourself. My work spans classical machine learning,
-        deep learning, and computer vision — with implementations written from
-        scratch in PyTorch and NumPy.
+        I'm an AI / LLM engineer in Cairo. I build agentic LLM systems end to end: retrieval and
+        reranking, guardrails, evaluation, and the backend and infrastructure that serve them.
       </p>
       <p>
-        Beyond modeling, I work with real data at scale: I've analyzed 700,000+ job
-        postings with PostgreSQL and engineered features for large prediction tasks.
-        I also enjoy competitive programming on LeetCode and Codeforces.
+        Since August 2026 I've been an AI Engineering Intern at Digital HUB (D-HUB), where I built
+        a contract-review agent on durable Temporal workflows. On my own I build
+        <strong>NotebookLLM-minus</strong>, an open-source NotebookLM alternative that runs on
+        Ollama or seven hosted providers, is scored with Ragas, traced in Langfuse, and gated by
+        1,400+ tests.
       </p>
       <p>
-        I'm an AI Engineering Intern at Digital HUB (D-HUB), where I built a
-        legal contract-review agent on durable Temporal workflows that pauses for a
-        human when it needs a fact only the client knows. On my own I build
-        <strong>NotebookLLM-minus</strong>, an open-source alternative to NotebookLM:
-        an agent that plans, researches and cites the exact page, row or video moment,
-        searches the web only when your sources fall short, talks in Arabic and English,
-        and turns your sources into slide decks, infographics and quizzes. It runs on
-        Ollama or seven hosted model providers, is measured with Ragas and traced in
-        Langfuse, and 1,400+ tests gate its deployment. It's where I learn how LLM
-        systems are actually served, not just trained.
+        My foundation is deep learning: I reproduced and beat a CVPR 2016 activity-recognition
+        result, and I've solved 500+ LeetCode problems. I'm open to remote roles and relocation.
       </p>
-      <p>
-        My core interests: <strong>deep learning</strong>, <strong>computer vision</strong>,
-        and the <strong>math that makes it all work</strong>.
-      </p>
+      <dl class="facts">
+        <div><dt>Education</dt><dd>B.Sc. Mechatronics Engineering, Helwan University, 2019–2024 · Very Good with Honors</dd></div>
+        <div><dt>Languages</dt><dd>Arabic (native) · English (advanced) · German (basic)</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- ============ SKILLS: animated proficiency bars ============ -->
-  <!-- Each bar's width is set by style="--level: NN%". The label next to it
-       is the honest tier: Advanced / Proficient / Familiar. -->
-  <section class="section container" id="skills">
-    <h2 class="section-title">Skills</h2>
-    <div class="skills-grid">
-
-      <div class="skill-group reveal">
-        <h3>Languages</h3>
-        <div class="skill" style="--level: 92%"><span class="skill-name">Python</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 72%"><span class="skill-name">C / C++</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 85%"><span class="skill-name">SQL</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 58%"><span class="skill-name">MATLAB</span><span class="skill-tier">Familiar</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3>Machine / Deep Learning</h3>
-        <div class="skill" style="--level: 88%"><span class="skill-name">PyTorch</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 85%"><span class="skill-name">scikit-learn</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 70%"><span class="skill-name">TensorFlow</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 90%"><span class="skill-name">NumPy · Pandas</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3>Computer Vision</h3>
-        <div class="skill" style="--level: 85%"><span class="skill-name">CNNs &amp; Video Models</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 75%"><span class="skill-name">OpenCV</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 80%"><span class="skill-name">Activity Recognition</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 72%"><span class="skill-name">Image Processing</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3>Backend &amp; LLM Systems</h3>
-        <div class="skill" style="--level: 85%"><span class="skill-name">RAG &amp; Vector Search</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 85%"><span class="skill-name">FastAPI &amp; Async APIs</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 80%"><span class="skill-name">Embeddings &amp; LLM APIs</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 70%"><span class="skill-name">Celery &amp; Task Queues</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 70%"><span class="skill-name">CI/CD &amp; Observability</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3>Tools &amp; Data</h3>
-        <div class="skill" style="--level: 85%"><span class="skill-name">PostgreSQL &amp; pgvector</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 65%"><span class="skill-name">MongoDB</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 70%"><span class="skill-name">Docker</span><span class="skill-tier">Proficient</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 85%"><span class="skill-name">Git &amp; GitHub</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-        <div class="skill" style="--level: 90%"><span class="skill-name">Jupyter</span><span class="skill-tier">Advanced</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
-      </div>
-
-    </div>
-
-    <!-- Foundations chips -->
-    <ul class="tags foundations reveal">
-      <li>Linear Algebra</li><li>Probability</li><li>Statistics</li><li>Algorithms &amp; Data Structures</li>
-    </ul>
-  </section>
+  </main>
 
   <!-- ============ FOOTER with contact links ============ -->
   <footer class="footer">
+    <p class="footer-cta">Open to AI / LLM engineering roles · remote or relocation · Cairo, Egypt</p>
     <ul class="footer-links">
-      <li><a href="https://github.com/omarTBakr" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:bakro0298@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/omarrbakr/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="mailto:bakro0298@gmail.com">Gmail</a></li>
+      <li><a href="https://github.com/omarTBakr" target="_blank" rel="noopener">GitHub</a></li>
       <li><a href="Omar_Bakr_Resume.pdf?v=3" download="Omar_Bakr_Resume.pdf">Resume</a></li>
       <li><a href="https://leetcode.com/u/omar_bakr/" target="_blank" rel="noopener">LeetCode</a></li>
       <li><a href="https://codeforces.com/profile/OMar_Bakr" target="_blank" rel="noopener">Codeforces</a></li>
     </ul>
-    <p>Built by Omar Ayman Bakr · Hosted free on GitHub Pages</p>
+    <p>© Omar Ayman Bakr</p>
   </footer>
 
   <!-- The ?v= number busts browser caches — bump it whenever the JS changes -->
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e624d815a41042dcb88d1e28fc902991"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
