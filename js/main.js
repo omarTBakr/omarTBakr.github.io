@@ -13,23 +13,25 @@ const projects = [
     title: "NotebookLLM-minus",
     // An optional `status: "In progress"` here shows as a pill next to the title.
     description:
-      "An open-source, local-first alternative to NotebookLM. Add a PDF, an " +
-      "article, a YouTube video or an Arabic page by link, then ask: answers " +
-      "stream with citations that open the exact page, highlighted passage or " +
-      "video moment, and the mind maps, flashcards and quizzes it builds trace " +
-      "back to their source. Runs offline on Ollama or on seven model backends " +
-      "over two interchangeable databases, in a three-tier codebase whose " +
-      "layering a test enforces, with 1,400+ tests gating its deployment.",
+      "A solo, open-source alternative to NotebookLM, shipped over ten releases. " +
+      "Add PDFs, Office files, spreadsheets, YouTube videos or web links and ask: " +
+      "an agent plans the question, researches each part, reranks with a " +
+      "cross-encoder and searches the web only when your sources fall short, " +
+      "while guardrails screen the answer as it streams with citations to the " +
+      "exact page, row or video moment. Talk to it in Arabic or English, and its " +
+      "Studio turns your sources into cited slide decks, infographics, reports " +
+      "and quizzes. Seven model providers, two swappable vector stores, Ragas " +
+      "evaluation, Langfuse tracing and 1,400+ tests gating CI/CD to AWS EC2.",
     tags: [
-      "RAG",
+      "Agentic RAG",
       "FastAPI",
       "PostgreSQL · pgvector",
-      "Vector Search",
-      "SSE Streaming",
+      "Guardrails",
+      "Ragas · Langfuse",
+      "Whisper · Hugging Face",
       "Celery · RabbitMQ",
       "Arabic OCR",
-      "Ollama · OpenRouter",
-      "CI/CD · Docker",
+      "Docker · AWS EC2",
       "Prometheus · Grafana",
     ],
     // An animated logo, one file per site theme (an SVG in an <img> cannot see
@@ -38,6 +40,30 @@ const projects = [
     github: "https://github.com/omarTBakr/notebookllm-minus",
     // An optional extra link, shown after "View on GitHub".
     demo: "https://github.com/omarTBakr/notebookllm-minus#demo",
+  },
+  {
+    title: "Legal Review Agent",
+    status: "Internship · D-HUB",
+    description:
+      "A Python/FastAPI service running durable Temporal workflows over S3 " +
+      "storage: an LLM reviews uploaded contracts for risks with a severity and " +
+      "a location, pausing for a human whenever it needs a fact only the client " +
+      "knows. Every quoted risk is checked against its source page, a finished " +
+      "review answers questions by typing or voice, and a three-layer evaluation " +
+      "on the CUAD benchmark (510 contracts) uses a different model at each level.",
+    tags: [
+      "AI Agents",
+      "Temporal",
+      "FastAPI",
+      "S3",
+      "Human-in-the-loop",
+      "LLM Evaluation · CUAD",
+      "Voice",
+    ],
+    // The same animated logo in both themes; it plays when scrolled into view.
+    image: { dark: "img/legal-review.svg", light: "img/legal-review.svg" },
+    github: "https://github.com/omarTBakr/legal-review-agent",
+    demo: "https://github.com/omarTBakr/legal-review-agent#demo",
   },
   {
     title: "Volleyball Group Activity Recognition",
@@ -53,6 +79,7 @@ const projects = [
       "Attention",
       "Multi-class Classification",
       "Transfer Learning",
+      "Hugging Face Hub",
     ],
     image: "img/volleyball.jpg",
     github: "https://github.com/omarTBakr/Volleyball-Group-Activity-Recognition",
@@ -78,8 +105,9 @@ const projects = [
   {
     title: "Credit Card Fraud Detection",
     description:
-      "Classification on heavily imbalanced data using focal loss, XGBoost, " +
-      "LightGBM, Random Forest, AdaBoost, and logistic regression.",
+      "11 models benchmarked on 285K transactions at a fraud rate under 0.2%, " +
+      "with focal loss implemented from scratch in PyTorch: XGBoost won at F1 0.89 " +
+      "and ROC-AUC 0.98, against F1 0.77 for logistic regression.",
     tags: [
       "PyTorch",
       "Focal Loss",
