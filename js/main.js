@@ -68,16 +68,21 @@ const projects = [
   {
     title: "Volleyball Group Activity Recognition",
     description:
-      "PyTorch implementation of group activity recognition on the CVPR 2016 " +
-      "volleyball dataset: 8 baselines built as an ablation, the best reaching " +
-      "85.64% accuracy — above the paper's published 81.9%.",
+      "Reproduced the CVPR 2016 hierarchical deep temporal model on the Volleyball " +
+      "Dataset (4,830 clips, 60+ GB) in PyTorch: eight baselines, from a ResNet-50 " +
+      "fine-tuned from ImageNet to player- and scene-level LSTMs, each isolating one " +
+      "component. The best reaches 85.64% accuracy and 0.855 macro-F1, above the " +
+      "paper's 81.9%; team-split pooling alone added 11.9 points. A control run shows " +
+      "a single YOLO classifier on raw frames lands within about 7 points. Trained on " +
+      "dual T4 GPUs, with the models hosted on Hugging Face Hub.",
     tags: [
       "PyTorch",
       "Group Activity Recognition",
       "CNN · ResNet-50",
       "LSTM",
-      "Attention",
-      "Multi-class Classification",
+      "YOLO",
+      "Ablation Study",
+      "Multi-GPU · Hydra",
       "Transfer Learning",
       "Hugging Face Hub",
     ],
@@ -87,8 +92,11 @@ const projects = [
   {
     title: "NYC Taxi Trip Duration Prediction",
     description:
-      "Regression project predicting New York taxi trip durations with " +
-      "comprehensive feature engineering and linear models.",
+      "Predicts New York taxi trip durations on 1M+ trips: 55 features engineered " +
+      "from 10 by joining five external sources (traffic, weather, borough " +
+      "geometry, holidays) and running a local OSRM routing server in Docker for " +
+      "real road distance and travel time. Ridge Regression reaches RMSE 0.397 and " +
+      "R² 71.6% on 224,734 held-out trips, with train and test within 0.003 RMSE.",
     tags: [
       "scikit-learn",
       "Ridge Regression",
@@ -123,11 +131,16 @@ const projects = [
   {
     title: "Tech Job Market Analysis",
     description:
-      "Analysis of 700,000+ job postings using PostgreSQL, exploring market " +
-      "trends for tech roles across countries.",
+      "700,000+ tech job postings across five countries analysed in PostgreSQL, " +
+      "with CTEs, window functions and joins over a star schema of companies, " +
+      "postings and skills. Data roles carry the largest senior-level salary " +
+      "premium, Python and SQL are near-universal requirements, and only about 8% " +
+      "of postings offer remote work.",
     tags: [
       "PostgreSQL",
       "Advanced SQL",
+      "CTEs · Window Functions",
+      "Star Schema",
       "700K+ Records",
       "Data Analysis",
       "pgAdmin",
