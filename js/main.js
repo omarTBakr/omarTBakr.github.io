@@ -53,6 +53,20 @@ const projects = [
     github:
       "https://github.com/omarTBakr/ML-Projects/tree/main/New%20York%20City%20Taxi%20Trip%20Duration",
   },
+  {
+    title: "Basir",
+    status: "In progress",
+    impact: "A camera that remembers where it saw your things.",
+    description:
+      "A phone streams what it sees to a laptop, which builds a spatial memory of the " +
+      "objects around it. Ask where something is, by voice in Arabic or English, and Basir " +
+      "guides you back to it. The geometry and object memory run on recorded indoor scenes; " +
+      "tests on real phone recordings are next.",
+    tags: ["Computer Vision", "3D Mapping", "Python", "PyTorch", "pgvector", "Voice"],
+    image: "img/basir.webp",
+    imageAlt: "",
+    github: "https://github.com/omarTBakr/Basir",
+  },
 ];
 
 /* ---------------------------------------------------------------------------
