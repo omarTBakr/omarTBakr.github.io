@@ -31,8 +31,8 @@ const projects = [
     impact: "XGBoost: F1 0.89 and ROC-AUC 0.98 at under 0.2% fraud.",
     description:
       "Benchmarked 11 models on 285K transactions, against F1 0.77 for logistic " +
-      "regression, and implemented focal loss from its definition in PyTorch; the " +
-      "focal-loss variants reached only F1 0.75–0.77.",
+      "regression, and trained focal-loss models in PyTorch; the focal-loss variants " +
+      "reached only F1 0.75–0.77.",
     tags: ["XGBoost", "PyTorch", "Focal Loss", "Imbalanced Data", "scikit-learn", "LightGBM"],
     image: "img/fraud-dots.webp",
     imageAlt: "",
