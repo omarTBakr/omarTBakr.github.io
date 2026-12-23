@@ -563,6 +563,13 @@ a:hover { text-decoration: underline; }
 .project-image img.chart { width: 100%; height: 100%; object-fit: cover; object-position: center top; background: #fff;
   filter: grayscale(1) invert(0.92) contrast(1.1); transition: filter 0.4s ease, transform 0.35s ease; }
 [data-theme="light"] .project-image img.chart { filter: grayscale(1); }
+/* An odd last card would sit alone: from two columns up it takes the whole row,
+   picture beside the text */
+@media (min-width: 714px) {
+  .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .project-card:last-child:nth-child(odd) .project-image { position: relative; flex: 0 0 50%; aspect-ratio: auto; min-height: 280px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .project-card:last-child:nth-child(odd) .project-image img { position: absolute; inset: 0; object-position: 28% center; }
+}
 .more-tags { border-style: dashed !important; }
 .badge-outline { background: transparent; color: var(--ink); border: 1px solid var(--line); position: relative; z-index: 2; }
 .badge-outline:hover { border-color: var(--ink); text-decoration: none; }

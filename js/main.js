@@ -22,7 +22,7 @@ const projects = [
       "traced +11.9 points to team-split pooling. Trained on dual T4 GPUs, with the " +
       "models on Hugging Face Hub.",
     tags: ["PyTorch", "ResNet-50", "LSTM", "Ablation Study", "Multi-GPU", "Hugging Face Hub"],
-    image: "img/volleyball.webp",
+    image: "img/volleyball-teams.webp",
     imageAlt: "",
     github: "https://github.com/omarTBakr/Volleyball-Group-Activity-Recognition",
   },
@@ -34,11 +34,24 @@ const projects = [
       "regression, and implemented focal loss from its definition in PyTorch; the " +
       "focal-loss variants reached only F1 0.75–0.77.",
     tags: ["XGBoost", "PyTorch", "Focal Loss", "Imbalanced Data", "scikit-learn", "LightGBM"],
-    image: "img/fraud-heatmap.webp",
+    image: "img/fraud-dots.webp",
     imageAlt: "",
-    chart: true,
     github:
       "https://github.com/omarTBakr/ML-Projects/tree/main/Credit%20Card%20Fraud%20Detection",
+  },
+  {
+    title: "NYC Taxi Trip Duration",
+    impact: "R² 71.6% and RMSE 0.397 (log scale) on 224,734 held-out trips.",
+    description:
+      "Predicted trip duration with Ridge Regression by putting the work into the features: " +
+      "55 of them, engineered across 1M training trips from pickup time, distance, boroughs, " +
+      "traffic volume and weather, plus route estimates from a local OSRM server in Docker. " +
+      "The picture is the data itself: the pickups, drawn as dots.",
+    tags: ["Feature Engineering", "scikit-learn", "Ridge Regression", "OSRM", "Docker", "Pandas"],
+    image: "img/nyc-taxi.webp",
+    imageAlt: "",
+    github:
+      "https://github.com/omarTBakr/ML-Projects/tree/main/New%20York%20City%20Taxi%20Trip%20Duration",
   },
 ];
 

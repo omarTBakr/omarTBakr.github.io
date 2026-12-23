@@ -19,7 +19,7 @@ live site within about a minute.
 ### Page order
 
 1. **Hero:** name, the fixed "AI / LLM Engineer" line, tagline, a decorative
-   typewriter line, portrait, the "Currently …" status, Resume button.
+   typewriter line, portrait, the availability status, Resume button.
 2. **Stats:** four numbers that count up from 80% of their value (tests, releases,
    accuracy, Arabic OCR engines).
 3. **Tech ribbon:** the scrolling list of tools.
