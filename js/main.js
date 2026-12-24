@@ -162,7 +162,7 @@ const templates = {
       <div class="project-heading">
         <h3>${p.title}</h3>
         <span class="badge">${p.badge}</span>
-        ${p.stars ? `<a class="badge badge-outline" data-stars="${p.stars}" href="https://github.com/${p.stars}/stargazers" target="_blank" rel="noopener" hidden></a>` : ""}
+        ${p.stars ? `<a class="badge badge-outline" data-stars="${p.stars}" href="https://github.com/${p.stars}" target="_blank" rel="noopener" hidden></a>` : ""}
       </div>
       <p class="impact">${p.impact}</p>
       <p class="desc">${p.description}</p>
