@@ -1,156 +1,244 @@
 /* ==========================================================================
-   main.js — project cards + all the interactive behavior.
-   The featured project (NotebookLLM-minus), Experience and "More projects"
-   are plain HTML in index.html; the cards below are generated here.
+   main.js — the projects + all the interactive behavior.
+   Experience, Skills and About are plain HTML in index.html; every project,
+   big or small, is generated from the list below.
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
-   PROJECT CARDS — the part you edit most often.
+   PROJECTS — the part you edit most often. The order here is the order shown.
+   level:       1 = large block, 2 = card, 3 = small card. Change the number to
+                move a project.
    impact:      one line with the result, shown first in bold
-   description: 40–70 words, outcome first
-   tags:        at most 6 (extra ones collapse into "+N")
-   image:       a file in img/, or { dark, light } for a themed logo
+   description: levels 1 and 2 only; 25–70 words, outcome first
+   tags:        levels 1 and 2 only
+   image:       a file in img/ (16:9, about 1000px wide). Level 3 may use
+                imageText instead: a word shown on a plain tile
+   proof:       level 1 only: [number, label, small note]
+   demo:        a video in demos/; it plays in a window on the page
+   demoNote:    a line under the video
 --------------------------------------------------------------------------- */
 const projects = [
   {
-    title: "Legal Review Agent",
-    impact: "Finds 70% of the risky passages lawyers marked, up from 23%.",
+    level: 1,
+    id: "notebookllm-minus",
+    title: "NotebookLLM-minus",
+    badge: "Solo · open source · MIT",
+    stars: "omarTBakr/notebookllm-minus",
+    impact: "Cited answers over your PDFs, sheets and videos: an open-source NotebookLM alternative, shipped over ten releases.",
     description:
-      "My final internship project at D-HUB. It reads a contract, lists the risks and quotes " +
-      "the clause behind each one; 99.9% of the quotes are really in the contract. Measured on " +
-      "460 public contracts (CUAD) kept out of tuning. You can also ask about your contracts, " +
-      "typed or spoken, and get answers with page numbers.",
-    tags: ["AI Agents", "RAG", "Temporal", "FastAPI", "pgvector", "LLM Evaluation"],
-    image: "img/legal-review.webp",
-    imageAlt: "",
-    github: "https://github.com/omarTBakr/legal-review-agent",
-    demo: "https://omartbakr.github.io/demos/legal-review-agent.mp4",
+      "Every answer streams in with citations that open the exact page, row or video moment. " +
+      "An agent plans the question, reranks with a cross-encoder and searches the web only " +
+      "when your sources fall short. Guardrails screen the answer as it streams. Arabic scans " +
+      "are read by the best of ten OCR engines I benchmarked (0.172 WER), you can talk to it " +
+      "in Arabic or English, and Studio turns sources into cited slide decks, infographics " +
+      "and quizzes.",
+    proof: [
+      ["0.944", "Ragas faithfulness", "12 questions, Llama 3.1 8B judge"],
+      ["79 s", "to ingest 274 PDF pages", "was 520 s"],
+      ["~70 → ~5", "model calls per slide deck", "document digests"],
+      ["1,400+", "tests", "gating every deploy"],
+    ],
+    tags: ["Agentic RAG", "FastAPI", "pgvector · Qdrant", "Ragas · Langfuse", "Docker · AWS EC2", "Hugging Face"],
+    image: "img/notebookllm-3d.webp",
+    imageAlt: "PDF, spreadsheet, slides, picture, video and web sources flow into an open notebook; a slide deck, mind map, quiz, infographic, voice and a cited answer come out",
+    github: "https://github.com/omarTBakr/notebookllm-minus",
+    demo: "demos/notebookllm-minus.mp4",
+    demoLabel: "Watch the walkthrough",
+    demoNote: "Six minutes, no sound.",
+    links: [["Releases", "https://github.com/omarTBakr/notebookllm-minus/releases"]],
   },
   {
+    level: 1,
+    id: "legal-review-agent",
+    title: "Legal Review Agent",
+    badge: "Final internship project · D-HUB",
+    impact: "Reads a contract, lists the risks, and quotes the clause behind each one.",
+    description:
+      "The model points at numbered sentences and code copies the words, so it can't invent a " +
+      "quote. A second look reads the clauses it skipped, and it pauses for a person when a " +
+      "fact is missing. You can ask about all your contracts, typed or spoken, and get answers " +
+      "with page numbers.",
+    proof: [
+      ["70.3%", "of the risky passages lawyers marked", "was 22.6% at first"],
+      ["99.9%", "of quotes verified in the contract", "copied by code"],
+      ["460", "held-out contracts, scored once", "CUAD, tuned on 50 others"],
+      ["1,100+", "tests", "run on every push"],
+    ],
+    tags: ["AI Agents", "RAG", "Temporal", "FastAPI", "pgvector", "LLM Evaluation"],
+    image: "img/legal-review.webp",
+    imageAlt: "A contract page with one clause highlighted, beside the high risk the agent reported for it",
+    github: "https://github.com/omarTBakr/legal-review-agent",
+    demo: "demos/legal-review-agent.mp4",
+    demoNote: "Recorded on an earlier version, before the new chat and search. It has sound.",
+  },
+  {
+    level: 2,
     title: "Inbox Memory Agent",
     impact: "Reads Gmail, writes the replies, and waits for your approval.",
     description:
-      "A LangGraph agent on a local model that sorts new email, drafts replies and offers " +
-      "times that are free in Google Calendar. Nothing is sent or booked until you tap Send " +
-      "in Telegram or the web app. It keeps facts, corrected examples and its own rules in " +
-      "PostgreSQL, so a correction changes how the next similar email is handled.",
-    tags: ["LangGraph", "Long-Term Memory", "pgvector", "FastAPI", "Ollama", "Langfuse"],
-    image: "img/inbox-agent.webp",
-    imageAlt: "",
-    chart: true,
+      "A LangGraph agent on a local model that drafts replies and offers times that are free in " +
+      "Google Calendar. Nothing is sent until you tap Send. Your corrections become memory, so " +
+      "the next similar email is handled better.",
+    tags: ["LangGraph", "Long-Term Memory", "pgvector", "Ollama"],
+    image: "img/inbox-agent-3d.webp",
     github: "https://github.com/omarTBakr/inbox-memory-agent",
-    demo: "https://omartbakr.github.io/demos/inbox-memory-agent.mp4",
+    demo: "demos/inbox-memory-agent.mp4",
   },
   {
+    level: 2,
     title: "Volleyball Group Activity Recognition",
     impact: "85.64% accuracy, beating the CVPR 2016 paper's 81.9%.",
     description:
-      "Reproduced the hierarchical deep temporal model on the Volleyball Dataset " +
-      "(4,830 clips, 60+ GB) with eight PyTorch baselines, from a fine-tuned ResNet-50 " +
-      "to player- and scene-level LSTMs, each isolating one component. The ablation " +
-      "traced +11.9 points to team-split pooling. Trained on dual T4 GPUs, with the " +
-      "models on Hugging Face Hub.",
-    tags: ["PyTorch", "ResNet-50", "LSTM", "Ablation Study", "Multi-GPU", "Hugging Face Hub"],
-    image: "img/volleyball-teams.webp",
-    imageAlt: "",
+      "Reproduced the paper's model in PyTorch on 4,830 video clips with eight baselines, each " +
+      "isolating one part. The ablation traced +11.9 points to team-split pooling.",
+    tags: ["PyTorch", "ResNet-50", "LSTM", "Multi-GPU"],
+    image: "img/volleyball-3d.webp",
     github: "https://github.com/omarTBakr/Volleyball-Group-Activity-Recognition",
   },
   {
-    title: "Credit Card Fraud Detection",
-    impact: "XGBoost: F1 0.89 and ROC-AUC 0.98 at under 0.2% fraud.",
-    description:
-      "Benchmarked 11 models on 285K transactions, against F1 0.77 for logistic " +
-      "regression, and trained focal-loss models in PyTorch; the focal-loss variants " +
-      "reached only F1 0.75–0.77.",
-    tags: ["XGBoost", "PyTorch", "Focal Loss", "Imbalanced Data", "scikit-learn", "LightGBM"],
-    image: "img/fraud-dots.webp",
-    imageAlt: "",
-    github:
-      "https://github.com/omarTBakr/ML-Projects/tree/main/Credit%20Card%20Fraud%20Detection",
-  },
-  {
-    title: "NYC Taxi Trip Duration",
-    impact: "R² 71.6% and RMSE 0.397 (log scale) on 224,734 held-out trips.",
-    description:
-      "Predicted trip duration with Ridge Regression by putting the work into the features: " +
-      "55 of them, engineered across 1M training trips from pickup time, distance, boroughs, " +
-      "traffic volume and weather, plus route estimates from a local OSRM server in Docker. " +
-      "The picture is the data itself: the pickups, drawn as dots.",
-    tags: ["Feature Engineering", "scikit-learn", "Ridge Regression", "OSRM", "Docker", "Pandas"],
-    image: "img/nyc-taxi.webp",
-    imageAlt: "",
-    github:
-      "https://github.com/omarTBakr/ML-Projects/tree/main/New%20York%20City%20Taxi%20Trip%20Duration",
-  },
-  {
+    level: 2,
     title: "Basir",
     status: "In progress",
     impact: "A camera that remembers where it saw your things.",
     description:
-      "A phone streams what it sees to a laptop, which builds a spatial memory of the " +
-      "objects around it. Ask where something is, by voice in Arabic or English, and Basir " +
-      "guides you back to it. The geometry and object memory run on recorded indoor scenes; " +
-      "tests on real phone recordings are next. " +
-      "The picture is the robot that will carry it: designed in Blender, not built yet.",
-    tags: ["Computer Vision", "3D Mapping", "Python", "PyTorch", "pgvector", "Voice"],
+      "Ask where something is, in Arabic or English, and it guides you back to it. The geometry " +
+      "and object memory run on recorded scenes; tests on real phone recordings are next. The " +
+      "robot is designed in Blender, not built yet.",
+    tags: ["Computer Vision", "3D Mapping", "PyTorch", "Voice"],
     image: "img/basir-robot.webp",
-    imageAlt: "",
     github: "https://github.com/omarTBakr/Basir",
+  },
+  {
+    level: 3,
+    title: "Credit Card Fraud Detection",
+    impact: "XGBoost: F1 0.89 and ROC-AUC 0.98 on 285K transactions, under 0.2% of them fraud.",
+    image: "img/fraud-3d.webp",
+    github: "https://github.com/omarTBakr/ML-Projects/tree/main/Credit%20Card%20Fraud%20Detection",
+  },
+  {
+    level: 3,
+    title: "NYC Taxi Trip Duration",
+    impact: "R² 71.6% on 224,734 held-out trips, from 55 engineered features.",
+    image: "img/nyc-taxi-3d.webp",
+    github: "https://github.com/omarTBakr/ML-Projects/tree/main/New%20York%20City%20Taxi%20Trip%20Duration",
+  },
+  {
+    level: 3,
+    title: "Tech Job Market Analysis",
+    impact: "700,000+ job postings from five countries, analyzed in PostgreSQL.",
+    imageText: "SQL",
+    github: "https://github.com/omarTBakr/Tech-job-market-analysis-using-PostgreSQL",
   },
 ];
 
 /* ---------------------------------------------------------------------------
-   RENDER PROJECT CARDS
-   The title is the card's one real link; a CSS ::after stretches it over the
+   RENDER THE PROJECTS
+   On cards the title is the one real link; a CSS ::after stretches it over the
    whole card, so the card is clickable, keyboard-reachable and announced as a
-   link, while text inside stays selectable and inner links still work.
+   link, while the text stays selectable and inner links still work.
+   Demo links are ordinary links to the video, so they work without this script
+   and with "open in a new tab"; a plain click opens the player instead.
 --------------------------------------------------------------------------- */
-const MAX_TAGS = 6;
-const grid = document.getElementById("projects-grid");
+const demoAttributes = (p) =>
+  `href="${p.demo}" data-demo data-title="${p.title}" data-note="${p.demoNote ?? ""}"`;
 
-for (const project of projects) {
-  const card = document.createElement("article");
-  card.className = "project-card reveal";
+const githubLink = (p) =>
+  `<a href="${p.github}" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: ${p.title}</span></a>`;
 
-  const themed = typeof project.image === "object";
-  const imageHtml = themed
-    ? ["dark", "light"]
-        .map(
-          (theme) =>
-            `<img data-src="${project.image[theme]}" alt="" class="brand theme-${theme}">`
-        )
-        .join("")
-    : `<img src="${project.image}" alt="${project.imageAlt ?? ""}" loading="lazy" decoding="async"
-           class="${project.chart ? "chart" : "photo"}">`;
+const demoLink = (p) =>
+  p.demo ? `<a ${demoAttributes(p)}>${p.demoLabel ?? "Watch the demo"}<span class="sr-only">: ${p.title}</span></a>` : "";
 
-  const shown = project.tags.slice(0, MAX_TAGS);
-  const extra = project.tags.length - shown.length;
+const tagList = (p) => `<ul class="tags">${p.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>`;
 
-  card.innerHTML = `
-    <div class="project-image">${imageHtml}</div>
+const image = (p) => `<img src="${p.image}" alt="${p.imageAlt ?? ""}" loading="lazy" decoding="async">`;
+
+const templates = {
+  1: (p) => `
+    <a class="featured-media" ${demoAttributes(p)} aria-label="${p.demoLabel ?? "Watch the demo"}: ${p.title}">
+      ${image(p)}
+      <span class="play-label" aria-hidden="true">▶<span class="play-text"> ${p.demoLabel ?? "Watch the demo"}</span></span>
+    </a>
+    <div class="featured-body">
+      <div class="project-heading">
+        <h3>${p.title}</h3>
+        <span class="badge">${p.badge}</span>
+        ${p.stars ? `<a class="badge badge-outline" data-stars="${p.stars}" href="https://github.com/${p.stars}/stargazers" target="_blank" rel="noopener" hidden></a>` : ""}
+      </div>
+      <p class="impact">${p.impact}</p>
+      <p class="desc">${p.description}</p>
+    </div>
+    <div class="featured-facts">
+      <ul class="proof">
+        ${p.proof.map(([number, label, note]) => `<li><strong>${number}</strong> ${label} <span class="note">${note}</span></li>`).join("")}
+      </ul>
+      ${tagList(p)}
+      <div class="project-links">
+        ${githubLink(p)} ${demoLink(p)}
+        ${(p.links ?? []).map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label}<span class="sr-only">: ${p.title}</span></a>`).join("")}
+      </div>
+    </div>`,
+  2: (p) => `
+    <div class="project-image">
+      ${image(p)}
+      ${p.demo ? `<a class="play-label" ${demoAttributes(p)}>▶<span class="play-text"> Demo</span><span class="sr-only">Watch the demo: ${p.title}</span></a>` : ""}
+    </div>
     <div class="project-body">
       <div class="project-heading">
-        <h3><a class="card-link" href="${project.github}" target="_blank" rel="noopener">${project.title}</a></h3>
-        ${project.status ? `<span class="badge">${project.status}</span>` : ""}
+        <h3><a class="card-link" href="${p.github}" target="_blank" rel="noopener">${p.title}</a></h3>
+        ${p.status ? `<span class="badge">${p.status}</span>` : ""}
       </div>
-      ${project.impact ? `<p class="impact">${project.impact}</p>` : ""}
-      <p class="desc">${project.description}</p>
-      <ul class="tags">
-        ${shown.map((tag) => `<li>${tag}</li>`).join("")}
-        ${extra > 0 ? `<li class="more-tags">+${extra}</li>` : ""}
-      </ul>
-      <div class="project-links">
-        <a href="${project.github}" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: ${project.title}</span></a>
-        ${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener">Watch the demo<span class="sr-only">: ${project.title}</span></a>` : ""}
-      </div>
-    </div>
-  `;
+      <p class="impact">${p.impact}</p>
+      <p class="desc">${p.description}</p>
+      ${tagList(p)}
+      <div class="project-links">${githubLink(p)} ${demoLink(p)}</div>
+    </div>`,
+  3: (p) => `
+    <div class="project-image">${p.image ? image(p) : `<span class="image-text" aria-hidden="true">${p.imageText}</span>`}</div>
+    <div class="project-body">
+      <h3><a class="card-link" href="${p.github}" target="_blank" rel="noopener">${p.title}</a></h3>
+      <p>${p.impact}</p>
+    </div>`,
+};
+const classes = { 1: "featured", 2: "project-card", 3: "project-card small-card" };
 
-  grid.appendChild(card);
+for (const project of projects) {
+  const element = document.createElement("article");
+  element.className = `${classes[project.level]} reveal`;
+  if (project.id) element.id = project.id;
+  element.innerHTML = templates[project.level](project);
+  document.getElementById(`projects-${project.level}`).appendChild(element);
 }
 
 /* ---------------------------------------------------------------------------
-   GITHUB STARS — the live count for the featured repo, so it never goes
+   DEMO PLAYER — a <dialog> with one video. The file is requested only when
+   somebody opens it, and dropped again when they close it. The browser gives
+   us Escape, focus trapping and focus return for free.
+--------------------------------------------------------------------------- */
+const player = document.getElementById("player");
+const playerVideo = player.querySelector("video");
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-demo]");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  player.querySelector("h2").textContent = link.dataset.title;
+  player.querySelector(".player-note").textContent = link.dataset.note;
+  playerVideo.src = link.href;
+  player.showModal();
+  playerVideo.play().catch(() => {}); // autoplay refused: the controls are there
+});
+player.querySelector(".player-close").addEventListener("click", () => player.close());
+player.addEventListener("click", (event) => {
+  if (event.target === player) player.close(); // a click on the backdrop
+});
+player.addEventListener("close", () => {
+  playerVideo.pause();
+  playerVideo.removeAttribute("src");
+  playerVideo.load();
+});
+
+/* ---------------------------------------------------------------------------
+   GITHUB STARS — the live count for a repo with `stars` set, so it never goes
    stale. Cached for the session to stay far under the API's rate limit.
 --------------------------------------------------------------------------- */
 async function showStars(repo, el) {
@@ -170,54 +258,10 @@ async function showStars(repo, el) {
   el.textContent = `★ ${count} on GitHub`; // the visible text is the accessible name
   el.hidden = false;
 }
-showStars("omarTBakr/notebookllm-minus", document.getElementById("stars"));
-
-/* ---------------------------------------------------------------------------
-   TYPEWRITER — a decorative second line under the static "AI / LLM Engineer".
-   It is aria-hidden in the HTML, so screen readers skip it. It types each
-   phrase once, then stops on the first one (moving content should not loop
-   forever, WCAG 2.2.2).
---------------------------------------------------------------------------- */
-const roles = [
-  "Agentic RAG systems",
-  "LLM evaluation & guardrails",
-  "Arabic & English voice and OCR",
-];
-
-const typewriterEl = document.getElementById("typewriter");
-let roleIndex = 0;   // which role we're on
-let charIndex = 0;   // how many characters are shown
-let deleting = false;
-let shownCount = 0;  // phrases fully typed so far
-
-function type() {
-  const currentRole = roles[roleIndex];
-  charIndex += deleting ? -1 : 1;
-  typewriterEl.textContent = currentRole.slice(0, charIndex);
-
-  let delay = deleting ? 40 : 85;              // deleting is faster than typing
-  if (!deleting && charIndex === currentRole.length) {
-    if (++shownCount > roles.length) {         // back on the first phrase: stop
-      typewriterEl.parentElement.classList.add("done");
-      return;
-    }
-    delay = 1800;                              // pause when the phrase is complete
-    deleting = true;
-  } else if (deleting && charIndex === 0) {
-    deleting = false;
-    roleIndex = (roleIndex + 1) % roles.length; // next phrase, loop around
-    delay = 400;
-  }
-  setTimeout(type, delay);
-}
+document.querySelectorAll("[data-stars]").forEach((el) => showStars(el.dataset.stars, el));
 
 // Respect users who turned off animations in their OS settings
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (reducedMotion) {
-  typewriterEl.textContent = roles[0];
-} else {
-  type();
-}
 
 /* ---------------------------------------------------------------------------
    SCROLL REVEAL — when an element with class "reveal" enters the screen,
@@ -228,10 +272,6 @@ const observer = new IntersectionObserver(
     for (const entry of entries) {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        // Animated logos load now, so their intro starts when they are seen.
-        entry.target.querySelectorAll("img[data-src]").forEach((img) => {
-          img.src = img.dataset.src;
-        });
         observer.unobserve(entry.target); // animate only once
       }
     }

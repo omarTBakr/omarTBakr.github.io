@@ -8,8 +8,8 @@ There is no backend and no framework: plain HTML, CSS and JavaScript.
 
 | File | What it holds | How often you'll edit it |
 |---|---|---|
-| `index.html` | The page: hero, stats, featured project, "More projects", Experience, Skills, About, footer | Often |
-| `js/main.js` | The **project cards** array, the typewriter phrases, and the page's behavior | Sometimes |
+| `index.html` | The page: hero, stats, Experience, Skills, About, footer | Often |
+| `js/main.js` | **Every project**, big or small, and the page's behavior | Sometimes |
 | `css/style.css` | The look: theme colors, fonts, layout | Rarely |
 | `Omar_Bakr_Resume.pdf` | The resume the buttons download | After every resume change |
 
@@ -18,16 +18,14 @@ live site within about a minute.
 
 ### Page order
 
-1. **Hero:** name, the fixed "AI / LLM Engineer" line, tagline, a decorative
-   typewriter line, portrait, the availability status, Resume button.
+1. **Hero:** name, "AI / LLM Engineer", one sentence, buttons and availability on
+   the left, portrait on the right.
 2. **Stats:** four numbers that count up from 80% of their value (tests, releases,
    accuracy, Arabic OCR engines).
-3. **Tech ribbon:** the scrolling list of tools.
-4. **Projects:** the **featured** NotebookLLM-minus block (screenshot, proof
-   numbers, live GitHub stars), then the generated **cards**, then the
-   **More projects** list.
-5. **Experience:** the D-HUB internship.
-6. **Skills:** four groups of chips, each with "Used in: …", then Foundations.
+3. **Projects:** three levels. Large blocks, cards, then small data science cards.
+4. **Tech ribbon:** the scrolling list of tools.
+5. **Experience:** the D-HUB internship, linked to its project.
+6. **Skills:** one row per group, each with "Used in: …", then Foundations.
 7. **About:** three paragraphs, education and languages.
 8. **Footer:** the "Open to roles" line and contact links.
 
@@ -63,31 +61,36 @@ cp ~/myResume/cv.pdf Omar_Bakr_Resume.pdf
 and bump the `?v=` number on the three `Omar_Bakr_Resume.pdf?v=…` links in
 `index.html` (nav, hero, footer) so browsers fetch the new file.
 
-### Add a project card
+### Add or move a project
 
-Open `js/main.js` and copy one `{ … }` block in the `projects` array:
+Open `js/main.js` and copy one `{ … }` block in the `projects` array. The order
+there is the order on the page. To move a project, change its `level`:
+
+| `level` | Looks like | Needs |
+|---|---|---|
+| `1` | Large block with four key numbers | everything below, plus `id`, `badge`, `proof` |
+| `2` | Card, three across | `title`, `impact`, `description`, `tags`, `image`, `github` |
+| `3` | Small card | `title`, `impact`, `github`, and `image` or `imageText` |
 
 | Field | What to write |
 |---|---|
-| `title` | The project name; it becomes the card's link |
-| `impact` | One line with the result, shown in bold first |
-| `description` | 40–70 words, outcome first, past tense |
-| `tags` | At most 6; more collapse into "+N" |
-| `image` | A file in `img/` (WebP, about 720px wide), or `{ dark, light }` for a themed logo |
-| `imageAlt` | `""` when the image is decorative, otherwise a description |
-| `chart: true` | For a chart or screenshot: anchored to the top, on a white background |
-| `github`, `demo` | Links; `demo` is optional |
+| `title` | The project name |
+| `impact` | One line with the result, shown first |
+| `description` | 25–70 words, outcome first |
+| `tags` | 4 to 6 |
+| `image` | A 16:9 or 16:10 file in `img/` (WebP, at least 1000px wide) |
+| `imageText` | A word on a plain tile, for a small card without a picture |
+| `imageAlt` | A description for large blocks; leave it out when decorative |
+| `proof` | Four of `[number, label, small note]` |
+| `stars` | `owner/repo`: shows the live GitHub star count; hidden if the API is unreachable |
+| `github`, `links` | The repo, and extra `[label, url]` pairs |
+| `demo`, `demoLabel`, `demoNote` | A video in `demos/`, its button text, and a line under the player |
 
-A smaller project can go in the **More projects** list in `index.html` instead:
-one line, result first.
+### Demo videos
 
-### Change the featured project
-
-Edit the `<article class="featured">` block in `index.html`: the screenshot
-(`img/notebookllm-demo.webp`), the four `.proof` numbers, the tags and links.
-The stars pill (`id="stars"`) is filled in by `showStars()` in `js/main.js`
-from the GitHub API, cached per visit; change the repo name there if the
-featured project changes. If the API is unreachable the pill stays hidden.
+Demos play in a window on the page. The video is requested only when someone
+opens it, and Escape, the ✕ or a click outside closes it. Keep files small
+(under about 10 MB) and use H.264 MP4.
 
 ### Update the stats
 
@@ -98,12 +101,13 @@ element's text too, so it reads right before JavaScript runs.
 ### Update Experience, Skills or About
 
 Search `index.html` for `id="experience"`, `id="skills"` or `id="about"` and
-edit the text. Each skill is one `<li>` in its group's `<ul class="tags skill-tags">`. Keep Skills in step with the resume, and end each group with
+edit the text. Each skill is one `<li>` in its row. Keep Skills in step with the resume, and end each group with
 "Used in: …" naming the work that proves it.
 
 ### Theme and fonts
 
-The site is black and white (project pictures are in color) with a dark/light toggle (a sun icon in dark mode, a moon in light mode). Both themes are
+The site is black and white with one blue accent (`--accent` for fills,
+`--accent-ink` for links and numbers), with a dark/light toggle (a sun icon in dark mode, a moon in light mode). Both themes are
 variable blocks near the top of `css/style.css` (`:root` = dark,
 `[data-theme="light"]` = light). A small script in `<head>` applies the saved
 theme before the page paints, so there is no flash.
@@ -128,9 +132,9 @@ Inter for text, Space Grotesk for headings, no requests to Google.
 - Every interactive element has a visible keyboard focus outline.
 - Project cards are one real link (the title), stretched over the card by CSS,
   so they work with a keyboard and screen readers.
-- The typewriter line is `aria-hidden`; the fixed lines above it carry the
-  meaning. It types each phrase once and stops, and the tech ribbon pauses on
-  hover, so nothing moves forever.
+- The demo player is a native `<dialog>`: focus stays inside it and returns to
+  the button you came from.
+- The tech ribbon pauses on hover, so nothing has to move.
 - Animations respect the system "reduce motion" setting.
 
 ## If something breaks
