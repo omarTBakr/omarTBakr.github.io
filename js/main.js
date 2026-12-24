@@ -13,6 +13,21 @@
 --------------------------------------------------------------------------- */
 const projects = [
   {
+    title: "Inbox Memory Agent",
+    impact: "Reads Gmail, writes the replies, and waits for your approval.",
+    description:
+      "A LangGraph agent on a local model that sorts new email, drafts replies and offers " +
+      "times that are free in Google Calendar. Nothing is sent or booked until you tap Send " +
+      "in Telegram or the web app. It keeps facts, corrected examples and its own rules in " +
+      "PostgreSQL, so a correction changes how the next similar email is handled.",
+    tags: ["LangGraph", "Long-Term Memory", "pgvector", "FastAPI", "Ollama", "Langfuse"],
+    image: "img/inbox-agent.webp",
+    imageAlt: "",
+    chart: true,
+    github: "https://github.com/omarTBakr/inbox-memory-agent",
+    demo: "https://omartbakr.github.io/demos/inbox-memory-agent.mp4",
+  },
+  {
     title: "Volleyball Group Activity Recognition",
     impact: "85.64% accuracy, beating the CVPR 2016 paper's 81.9%.",
     description:
