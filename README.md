@@ -75,7 +75,7 @@ Open `js/main.js` and copy one `{ … }` block in the `projects` array:
 | `tags` | At most 6; more collapse into "+N" |
 | `image` | A file in `img/` (WebP, about 720px wide), or `{ dark, light }` for a themed logo |
 | `imageAlt` | `""` when the image is decorative, otherwise a description |
-| `chart: true` | For a chart or screenshot: shown in color, never grayscaled |
+| `chart: true` | For a chart or screenshot: anchored to the top, on a white background |
 | `github`, `demo` | Links; `demo` is optional |
 
 A smaller project can go in the **More projects** list in `index.html` instead:
@@ -103,7 +103,7 @@ edit the text. Each skill is one `<li>` in its group's `<ul class="tags skill-ta
 
 ### Theme and fonts
 
-The site is black and white with a dark/light toggle (a sun icon in dark mode, a moon in light mode). Both themes are
+The site is black and white (project pictures are in color) with a dark/light toggle (a sun icon in dark mode, a moon in light mode). Both themes are
 variable blocks near the top of `css/style.css` (`:root` = dark,
 `[data-theme="light"]` = light). A small script in `<head>` applies the saved
 theme before the page paints, so there is no flash.

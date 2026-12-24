@@ -13,6 +13,20 @@
 --------------------------------------------------------------------------- */
 const projects = [
   {
+    title: "Legal Review Agent",
+    impact: "Finds 70% of the risky passages lawyers marked, up from 23%.",
+    description:
+      "My final internship project at D-HUB. It reads a contract, lists the risks and quotes " +
+      "the clause behind each one; 99.9% of the quotes are really in the contract. Measured on " +
+      "460 public contracts (CUAD) kept out of tuning. You can also ask about your contracts, " +
+      "typed or spoken, and get answers with page numbers.",
+    tags: ["AI Agents", "RAG", "Temporal", "FastAPI", "pgvector", "LLM Evaluation"],
+    image: "img/legal-review.webp",
+    imageAlt: "",
+    github: "https://github.com/omarTBakr/legal-review-agent",
+    demo: "https://omartbakr.github.io/demos/legal-review-agent.mp4",
+  },
+  {
     title: "Inbox Memory Agent",
     impact: "Reads Gmail, writes the replies, and waits for your approval.",
     description:
@@ -76,9 +90,10 @@ const projects = [
       "A phone streams what it sees to a laptop, which builds a spatial memory of the " +
       "objects around it. Ask where something is, by voice in Arabic or English, and Basir " +
       "guides you back to it. The geometry and object memory run on recorded indoor scenes; " +
-      "tests on real phone recordings are next.",
+      "tests on real phone recordings are next. " +
+      "The picture is the robot that will carry it: designed in Blender, not built yet.",
     tags: ["Computer Vision", "3D Mapping", "Python", "PyTorch", "pgvector", "Voice"],
-    image: "img/basir.webp",
+    image: "img/basir-robot.webp",
     imageAlt: "",
     github: "https://github.com/omarTBakr/Basir",
   },

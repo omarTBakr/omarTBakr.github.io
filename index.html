@@ -42,7 +42,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The ?v= number busts browser caches — bump it whenever the CSS changes -->
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -79,7 +79,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="Omar_Bakr_Resume.pdf?v=8" download="Omar_Bakr_Resume.pdf">Resume</a></li>
+          <li><a href="Omar_Bakr_Resume.pdf?v=9" download="Omar_Bakr_Resume.pdf">Resume</a></li>
         </ul>
       </div>
     </nav>
@@ -108,7 +108,7 @@
 
     <div class="hero-buttons">
       <a href="#projects" class="btn btn-primary">See my work</a>
-      <a href="Omar_Bakr_Resume.pdf?v=8" class="btn btn-outline" download="Omar_Bakr_Resume.pdf">Download Resume</a>
+      <a href="Omar_Bakr_Resume.pdf?v=9" class="btn btn-outline" download="Omar_Bakr_Resume.pdf">Download Resume</a>
     </div>
   </section>
 
@@ -216,15 +216,14 @@
         </div>
         <p class="job-dates">Aug 2026 – Dec 2026</p>
       </div>
-      <p class="impact">Built a legal contract-review agent and the harness that evaluates it.</p>
+      <p class="impact">Built a contract-review agent as my final project, in collaboration with a mentor.</p>
       <ul class="job-points">
-        <li>Flagged risks in uploaded contracts, each with a severity and a location, and verified every quoted risk against its source page.</li>
-        <li>Ran it as a Python/FastAPI service on durable Temporal workflows over S3-compatible storage. It pauses for human input when it needs a fact only the client knows.</li>
-        <li>Answered follow-up questions on a finished review, typed or spoken, from the relevant pages.</li>
-        <li>Built a three-layer evaluation harness on the CUAD benchmark (510 contracts, 13,823 annotated spans) to test prompt changes, with a different model grading each layer so none grades its own output.</li>
+        <li>Built it in Python and FastAPI on Temporal. It finds 70% of the risky passages lawyers marked in 460 held-out CUAD contracts, up from 23% at first.</li>
+        <li>Made the LLM cite numbered sentences in a JSON schema, so 99.9% of quotes are verified in the contract.</li>
+        <li>Added a RAG chat, typed or spoken, with tool calling, hybrid search (pgvector, BM25) and page citations.</li>
       </ul>
       <ul class="tags">
-        <li>AI Agents</li><li>Temporal</li><li>FastAPI</li><li>S3</li><li>Human-in-the-loop</li><li>LLM Evaluation</li>
+        <li>AI Agents</li><li>RAG</li><li>Temporal</li><li>FastAPI</li><li>pgvector</li><li>LLM Evaluation</li>
       </ul>
       <div class="project-links">
         <a href="https://github.com/omarTBakr/legal-review-agent" target="_blank" rel="noopener">View on GitHub</a>
@@ -300,7 +299,7 @@
       <li><a href="mailto:bakro0298@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/omarrbakr/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/omarTBakr" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="Omar_Bakr_Resume.pdf?v=8" download="Omar_Bakr_Resume.pdf">Resume</a></li>
+      <li><a href="Omar_Bakr_Resume.pdf?v=9" download="Omar_Bakr_Resume.pdf">Resume</a></li>
       <li><a href="https://leetcode.com/u/omar_bakr/" target="_blank" rel="noopener">LeetCode</a></li>
       <li><a href="https://codeforces.com/profile/OMar_Bakr" target="_blank" rel="noopener">Codeforces</a></li>
     </ul>
@@ -308,7 +307,7 @@
   </footer>
 
   <!-- The ?v= number busts browser caches — bump it whenever the JS changes -->
-  <script src="js/main.js?v=14"></script>
+  <script src="js/main.js?v=15"></script>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e624d815a41042dcb88d1e28fc902991"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
