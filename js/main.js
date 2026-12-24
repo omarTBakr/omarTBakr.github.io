@@ -68,7 +68,7 @@ const projects = [
     image: "img/legal-review.webp",
     imageAlt: "A contract page with one clause highlighted, beside the high risk the agent reported for it",
     github: "https://github.com/omarTBakr/legal-review-agent",
-    demo: "demos/legal-review-agent.mp4",
+    demo: "demos/legal-review-agent.mp4?v=2",
     demoNote: "Recorded on an earlier version, before the new chat and search. It has sound.",
   },
   {
@@ -133,14 +133,21 @@ const projects = [
 
 /* ---------------------------------------------------------------------------
    RENDER THE PROJECTS
-   On cards the title is the one real link; a CSS ::after stretches it over the
-   whole card, so the card is clickable, keyboard-reachable and announced as a
-   link, while the text stays selectable and inner links still work.
+   One rule everywhere: a project with a demo opens the demo when you click it,
+   and a project without one opens GitHub. "View on GitHub" always goes there.
+   The title is the one real link; a CSS ::after stretches it over the whole
+   card, so the card is clickable, keyboard-reachable and announced as a link,
+   and inner links still work.
    Demo links are ordinary links to the video, so they work without this script
    and with "open in a new tab"; a plain click opens the player instead.
 --------------------------------------------------------------------------- */
 const demoAttributes = (p) =>
   `href="${p.demo}" data-demo data-title="${p.title}" data-note="${p.demoNote ?? ""}"`;
+
+const titleLink = (p) =>
+  p.demo
+    ? `<a class="card-link" ${demoAttributes(p)}>${p.title}<span class="sr-only">: play the demo</span></a>`
+    : `<a class="card-link" href="${p.github}" target="_blank" rel="noopener">${p.title}</a>`;
 
 const githubLink = (p) =>
   `<a href="${p.github}" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: ${p.title}</span></a>`;
@@ -148,19 +155,20 @@ const githubLink = (p) =>
 const demoLink = (p) =>
   p.demo ? `<a ${demoAttributes(p)}>${p.demoLabel ?? "Watch the demo"}<span class="sr-only">: ${p.title}</span></a>` : "";
 
+// Part of the card's click area, so it is a picture of a button, not a second link
+const playLabel = (p) =>
+  p.demo ? `<span class="play-label" aria-hidden="true">▶<span class="play-text"> ${p.demoLabel ?? "Watch the demo"}</span></span>` : "";
+
 const tagList = (p) => `<ul class="tags">${p.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>`;
 
 const image = (p) => `<img src="${p.image}" alt="${p.imageAlt ?? ""}" loading="lazy" decoding="async">`;
 
 const templates = {
   1: (p) => `
-    <a class="featured-media" ${demoAttributes(p)} aria-label="${p.demoLabel ?? "Watch the demo"}: ${p.title}">
-      ${image(p)}
-      <span class="play-label" aria-hidden="true">▶<span class="play-text"> ${p.demoLabel ?? "Watch the demo"}</span></span>
-    </a>
+    <div class="featured-media">${image(p)}${playLabel(p)}</div>
     <div class="featured-body">
       <div class="project-heading">
-        <h3>${p.title}</h3>
+        <h3>${titleLink(p)}</h3>
         <span class="badge">${p.badge}</span>
         ${p.stars ? `<a class="badge badge-outline" data-stars="${p.stars}" href="https://github.com/${p.stars}" target="_blank" rel="noopener" hidden></a>` : ""}
       </div>
@@ -178,13 +186,10 @@ const templates = {
       </div>
     </div>`,
   2: (p) => `
-    <div class="project-image">
-      ${image(p)}
-      ${p.demo ? `<a class="play-label" ${demoAttributes(p)}>▶<span class="play-text"> Demo</span><span class="sr-only">Watch the demo: ${p.title}</span></a>` : ""}
-    </div>
+    <div class="project-image">${image(p)}${playLabel(p)}</div>
     <div class="project-body">
       <div class="project-heading">
-        <h3><a class="card-link" href="${p.github}" target="_blank" rel="noopener">${p.title}</a></h3>
+        <h3>${titleLink(p)}</h3>
         ${p.status ? `<span class="badge">${p.status}</span>` : ""}
       </div>
       <p class="impact">${p.impact}</p>
@@ -195,7 +200,7 @@ const templates = {
   3: (p) => `
     <div class="project-image">${p.image ? image(p) : `<span class="image-text" aria-hidden="true">${p.imageText}</span>`}</div>
     <div class="project-body">
-      <h3><a class="card-link" href="${p.github}" target="_blank" rel="noopener">${p.title}</a></h3>
+      <h3>${titleLink(p)}</h3>
       <p>${p.impact}</p>
     </div>`,
 };

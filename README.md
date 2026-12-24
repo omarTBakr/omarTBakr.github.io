@@ -132,6 +132,8 @@ Inter for text, Space Grotesk for headings, no requests to Google.
 - Every interactive element has a visible keyboard focus outline.
 - Project cards are one real link (the title), stretched over the card by CSS,
   so they work with a keyboard and screen readers.
+- Clicking a project opens its demo if it has one, otherwise GitHub. "View on
+  GitHub" always opens GitHub.
 - The demo player is a native `<dialog>`: focus stays inside it and returns to
   the button you came from.
 - The tech ribbon pauses on hover, so nothing has to move.
