@@ -24,7 +24,7 @@ const projects = [
     title: "NotebookLLM-minus",
     badge: "Solo · open source · MIT",
     stars: "omarTBakr/notebookllm-minus",
-    impact: "Cited answers over your PDFs, sheets and videos: an open-source NotebookLM alternative, shipped over ten releases.",
+    impact: "Cited answers over your PDFs, sheets and videos: an open-source NotebookLM alternative, shipped over eleven releases.",
     description:
       "Every answer streams in with citations that open the exact page, row or video moment. " +
       "An agent plans the question, reranks with a cross-encoder and searches the web only " +
@@ -33,7 +33,7 @@ const projects = [
       "in Arabic or English, and Studio turns sources into cited slide decks, infographics " +
       "and quizzes.",
     proof: [
-      ["0.944", "Ragas faithfulness", "12 questions, Llama 3.1 8B judge"],
+      ["61%", "right on FinanceBench", "150 questions, Claude Haiku 5.5; local Gemma 4: 38%"],
       ["79 s", "to ingest 274 PDF pages", "was 520 s"],
       ["~70 → ~5", "model calls per slide deck", "document digests"],
       ["1,400+", "tests", "gating every deploy"],
