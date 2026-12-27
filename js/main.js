@@ -24,7 +24,7 @@ const projects = [
     title: "NotebookLLM-minus",
     badge: "Solo · open source · MIT",
     stars: "omarTBakr/notebookllm-minus",
-    impact: "Cited answers over your PDFs, sheets and videos: an open-source NotebookLM alternative, shipped over eleven releases.",
+    impact: "Cited answers over your PDFs, sheets and videos: an open-source NotebookLM alternative, shipped over twelve releases.",
     description:
       "Every answer streams in with citations that open the exact page, row or video moment. " +
       "An agent plans the question, reranks with a cross-encoder and searches the web only " +
@@ -36,9 +36,9 @@ const projects = [
       ["61%", "right on FinanceBench", "150 questions, Claude Haiku 5.5; local Gemma 4: 38%"],
       ["79 s", "to ingest 274 PDF pages", "was 520 s"],
       ["~70 → ~5", "model calls per slide deck", "document digests"],
-      ["1,400+", "tests", "gating every deploy"],
+      ["2×", "the browsing traffic with 4 copies", "local Kubernetes cluster, 600 simulated users"],
     ],
-    tags: ["Agentic RAG", "FastAPI", "pgvector · Qdrant", "Ragas · Langfuse", "Docker · AWS EC2", "Hugging Face"],
+    tags: ["Agentic RAG", "FastAPI", "pgvector · Qdrant", "Ragas · Langfuse", "Docker · AWS EC2", "Kubernetes (local)", "Hugging Face"],
     image: "img/notebookllm-3d.webp",
     imageAlt: "PDF, spreadsheet, slides, picture, video and web sources flow into an open notebook; a slide deck, mind map, quiz, infographic, voice and a cited answer come out",
     github: "https://github.com/omarTBakr/notebookllm-minus",
