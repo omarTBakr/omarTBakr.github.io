@@ -87,11 +87,11 @@ const projects = [
   {
     level: 2,
     title: "Volleyball Group Activity Recognition",
-    impact: "85.64% accuracy, beating the CVPR 2016 paper's 81.9%.",
+    impact: "88.3% accuracy, beating the CVPR 2016 paper's 81.9%.",
     description:
-      "Reproduced the paper's model in PyTorch on 4,830 video clips with eight baselines, each " +
-      "isolating one part. The ablation traced +11.9 points to team-split pooling.",
-    tags: ["PyTorch", "ResNet-50", "LSTM", "Multi-GPU"],
+      "Reproduced the paper's model in PyTorch on 4,830 video clips and tested it one part at a " +
+      "time: splitting the teams gave +11.9 points, and attention between players the best run.",
+    tags: ["PyTorch", "ResNet-50", "LSTM", "Attention", "Multi-GPU"],
     image: "img/volleyball-3d.webp",
     github: "https://github.com/omarTBakr/Volleyball-Group-Activity-Recognition",
   },
